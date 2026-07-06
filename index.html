@@ -486,6 +486,7 @@ function showSalesMarketingQuizzes() {
     '<h2>' + (lang === 'ar' ? 'الاختبارات - المبيعات والتسويق' : 'Quizzes - Sales & Marketing') + '</h2>' +
     '<button onclick="showSalesMarketingPassword()">🎧 Yamaha audio system & Outlander differences</button>' +
     '<button onclick="showSalesInductionPassword()">📘 Sales Induction Program</button>' +
+    '<button onclick="showDestinatorMY26Password()">🚗 DESTINATOR-MY26</button>' +
     '<button class="back-btn" onclick="showCourseOptions()">' +
     (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
 }
@@ -536,6 +537,31 @@ function openSalesInductionQuiz() {
   var url = 'https://forms.gle/arRzbRpk6LqV4jmf8';
   document.getElementById('app').innerHTML =
     '<h2>📘 Sales Induction Program</h2>' +
+    '<iframe src="' + url + '" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>' +
+    '<button class="back-btn" onclick="showSalesMarketingQuizzes()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+}
+
+function showDestinatorMY26Password() {
+  document.getElementById('app').innerHTML =
+    '<h2>' + (lang === 'ar' ? 'أدخل كلمة المرور' : 'Enter Password') + '</h2>' +
+    '<input type="password" id="destinatorMY26Pass" placeholder="' + (lang === 'ar' ? 'كلمة المرور' : 'Password') + '" />' +
+    '<button onclick="checkDestinatorMY26Pass()">' + (lang === 'ar' ? 'تأكيد' : 'Confirm') + '</button>' +
+    '<button class="back-btn" onclick="showSalesMarketingQuizzes()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+}
+
+function checkDestinatorMY26Pass() {
+  var pass = document.getElementById('destinatorMY26Pass').value.trim();
+  if (pass === 'DM') {
+    openDestinatorMY26Quiz();
+  } else {
+    alert(lang === 'ar' ? 'كلمة المرور خاطئة!' : 'Incorrect password!');
+  }
+}
+
+function openDestinatorMY26Quiz() {
+  var url = 'https://forms.gle/5PGkicM9w2yysbHw7';
+  document.getElementById('app').innerHTML =
+    '<h2>🚗 DESTINATOR-MY26</h2>' +
     '<iframe src="' + url + '" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>' +
     '<button class="back-btn" onclick="showSalesMarketingQuizzes()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
 }

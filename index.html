@@ -311,8 +311,34 @@ function showSAQuizzesRoot() {
       '<button onclick="showProcessPassword()">⚙️ Process And System</button>' +
       '<button onclick="showSAQuizzes()">💡 Customer Care Skills</button>' +
       '<button onclick="showCertificationPassword()">📜 Certification Level_1</button>' +
+      '<button onclick="showFusoSAPassword()">🚛 FUSO SA</button>' +
       '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
   }
+}
+
+function showFusoSAPassword() {
+  document.getElementById('app').innerHTML =
+    '<h2>' + (lang === 'ar' ? 'أدخل كلمة المرور لـ FUSO SA' : 'Enter password for FUSO SA') + '</h2>' +
+    '<input type="password" id="fusoSAPass" placeholder="' + (lang === 'ar' ? 'كلمة المرور' : 'Password') + '" />' +
+    '<button onclick="checkFusoSAPass()">' + (lang === 'ar' ? 'تأكيد' : 'Confirm') + '</button>' +
+    '<button class="back-btn" onclick="showSAQuizzesRoot()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+}
+
+function checkFusoSAPass() {
+  var pass = document.getElementById('fusoSAPass').value.trim();
+  if (pass === 'FSA') {
+    openFusoSAForm();
+  } else {
+    alert(lang === 'ar' ? 'كلمة المرور خاطئة!' : 'Incorrect password!');
+  }
+}
+
+function openFusoSAForm() {
+  var url = 'https://forms.gle/Ti2x6PQLTEVV2NPw6';
+  document.getElementById('app').innerHTML =
+    '<h2>🚛 FUSO SA</h2>' +
+    '<iframe src="' + url + '" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>' +
+    '<button class="back-btn" onclick="showSAQuizzesRoot()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
 }
 
 function showCertificationPassword() {

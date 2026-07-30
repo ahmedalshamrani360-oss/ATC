@@ -261,7 +261,8 @@ function showQuizTypeSelection() {
     document.getElementById('app').innerHTML =
         '<h2>' + title + '</h2>' +
         '<button onclick="selectedQuiz=\'serviceadvisor\';showCourseOptions()">🛎 ' + (lang === 'ar' ? 'مستشار الصيانة' : 'Service Advisor') + '</button>' +
-        '<button onclick="selectedQuiz=\'salesmarketing\';showCourseOptions()">💼 ' + (lang === 'ar' ? 'المبيعات والتسويق' : 'Sales & Marketing') + '</button>';
+        '<button onclick="selectedQuiz=\'salesmarketing\';showCourseOptions()">💼 ' + (lang === 'ar' ? 'المبيعات والتسويق' : 'Sales & Marketing') + '</button>' +
+        '<button onclick="selectedQuiz=\'parts\';showCourseOptions()">🔧 ' + (lang === 'ar' ? 'قطع الغيار' : 'Parts') + '</button>';
 }
 
 function showProcessPassword() {
@@ -305,6 +306,8 @@ function showCourseOptions() {
 function showSAQuizzesRoot() {
   if (selectedQuiz === 'salesmarketing') {
     showSalesMarketingQuizzes();
+  } else if (selectedQuiz === 'parts') {
+    showPartsQuizzes();
   } else {
     document.getElementById('app').innerHTML =
       '<h2>' + (lang === 'ar' ? 'الاختبارات' : 'Quizzes') + '</h2>' +
@@ -339,6 +342,38 @@ function openFusoSAForm() {
     '<h2>🚛 FUSO SA</h2>' +
     '<iframe src="' + url + '" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>' +
     '<button class="back-btn" onclick="showSAQuizzesRoot()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+}
+
+function showPartsQuizzes() {
+  document.getElementById('app').innerHTML =
+    '<h2>' + (lang === 'ar' ? 'الاختبارات' : 'Quizzes') + '</h2>' +
+    '<button onclick="showPartsQuizPassword()">🚛 EX Parts</button>' +
+    '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+}
+
+function showPartsQuizPassword() {
+  document.getElementById('app').innerHTML =
+    '<h2>' + (lang === 'ar' ? 'أدخل كلمة المرور لـ EX Parts' : 'Enter password for EX Parts') + '</h2>' +
+    '<input type="password" id="partsQuizPass" placeholder="' + (lang === 'ar' ? 'كلمة المرور' : 'Password') + '" />' +
+    '<button onclick="checkPartsQuizPass()">' + (lang === 'ar' ? 'تأكيد' : 'Confirm') + '</button>' +
+    '<button class="back-btn" onclick="showPartsQuizzes()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+}
+
+function checkPartsQuizPass() {
+  var pass = document.getElementById('partsQuizPass').value.trim();
+  if (pass === 'Parts EX') {
+    openPartsQuizForm();
+  } else {
+    alert(lang === 'ar' ? 'كلمة المرور خاطئة!' : 'Incorrect password!');
+  }
+}
+
+function openPartsQuizForm() {
+  var url = 'https://forms.gle/Ti2x6PQLTEVV2NPw6';
+  document.getElementById('app').innerHTML =
+    '<h2>🚛 EX Parts</h2>' +
+    '<iframe src="' + url + '" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>' +
+    '<button class="back-btn" onclick="showPartsQuizzes()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
 }
 
 function showCertificationPassword() {
@@ -438,6 +473,10 @@ function showVideos() {
             '<button onclick="openPilotTest()">' +
             (lang === 'ar' ? 'الاختبار التجريبي بعد مشاهدة الفيديو' : 'Pilot test after watching the video') + '</button>' +
             '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+    } else if (selectedQuiz === "parts") {
+        document.getElementById('app').innerHTML =
+            '<h2>' + (lang === 'ar' ? 'المقاطع التعليمية' : 'Video Lessons') + '</h2>' +
+            '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
     } else {
         var driveVideoLink = "https://drive.google.com/file/d/1-DAK4Nt8hF5sqtKn6E76Hg2-svx6Fhe5/view?usp=sharing";
         document.getElementById('app').innerHTML =
@@ -460,10 +499,16 @@ function openPilotTest() {
 }
 
 function showGame() {
-    document.getElementById('app').innerHTML =
-        '<h2>' + (lang === 'ar' ? 'اللعبة التدريبية' : 'Training Game') + '</h2>' +
-        '<p>' + (lang === 'ar' ? 'محاكاة تفاعلية لتجربة المهام.' : 'Interactive simulation game.') + '</p>' +
-        '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+    if (selectedQuiz === "parts") {
+        document.getElementById('app').innerHTML =
+            '<h2>' + (lang === 'ar' ? 'اللعبة التدريبية' : 'Training Game') + '</h2>' +
+            '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+    } else {
+        document.getElementById('app').innerHTML =
+            '<h2>' + (lang === 'ar' ? 'اللعبة التدريبية' : 'Training Game') + '</h2>' +
+            '<p>' + (lang === 'ar' ? 'محاكاة تفاعلية لتجربة المهام.' : 'Interactive simulation game.') + '</p>' +
+            '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+    }
 }
 
 function showContent() {
@@ -477,6 +522,12 @@ function showContent() {
             '<button onclick="window.open(\'' + driveFileURL3 + '\', \'_blank\')">📘 Customer Delight L1p2</button>' +
             '<button onclick="window.open(\'' + driveFileURL1 + '\', \'_blank\')">📄 Customer Care Skills</button>' +
             '<button onclick="window.open(\'' + driveFileURL2 + '\', \'_blank\')">📘 Service Advisor Guid book</button>' +
+            '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+    } else if (selectedQuiz === "parts") {
+        var driveFileParts = "https://drive.google.com/file/d/1wt7NSe9IEahxxAAPBSWsmU2Kc3GXE5T_/view?usp=drive_link";
+        document.getElementById('app').innerHTML =
+            '<h2>' + (lang === 'ar' ? 'المادة التدريبية' : 'Course Material') + '</h2>' +
+            '<button onclick="window.open(\'' + driveFileParts + '\', \'_blank\')">📘 FUSO_Parts</button>' +
             '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
     } else {
         var driveFileSales = "https://drive.google.com/file/d/1BkWrCUDOTzg15LP_Jh-0JMOFRwnfDQbz/view?usp=sharing";

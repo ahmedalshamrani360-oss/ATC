@@ -286,6 +286,19 @@ html[dir="rtl"] .atc-track-arrow { float: left; }
   .hero { padding: 25px 20px 28px; }
 }
 </style>
+<style id="atc-adas-outlander-roleplay">
+/* Sales & Marketing > Role Playing > ADAS Outlander 2027 */
+#app .atc-roleplay-sim-card{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:25px;border:1px solid #e3e8f0;border-radius:18px;background:linear-gradient(120deg,#fff,#fff8f9);min-width:0}
+#app .atc-roleplay-sim-icon{width:95px;height:95px;flex:none;display:grid;place-items:center;font-size:45px;border-radius:19px;background:linear-gradient(145deg,#421e2b,#a91930);box-shadow:0 10px 26px #b2162630}
+#app .atc-roleplay-sim-info{min-width:0;flex:1}
+#app .atc-roleplay-sim-badge{font:800 12px 'Inter',Tahoma,sans-serif;letter-spacing:1px;color:#a51e33}
+#app .atc-roleplay-sim-info h3{font:800 clamp(20px,2.7vw,27px) 'Inter',Tahoma,sans-serif;color:#172332;margin:9px 0 7px;line-height:1.35;direction:ltr;text-align:start}
+#app .atc-roleplay-sim-info p{margin:0 0 16px;color:#5e697a;font-size:13px;line-height:1.8}
+#app .atc-roleplay-sim-open{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:11px;padding:10px 19px;background:#ad2035;color:#fff;font-weight:800;text-decoration:none;transition:background .15s;white-space:normal}
+#app .atc-roleplay-sim-open:hover{background:#831528;color:#fff}
+#app .atc-roleplay-sim-open:focus-visible{outline:3px solid #e7909f;outline-offset:3px}
+@media(max-width:620px){#app .atc-roleplay-sim-card{display:block;padding:18px}#app .atc-roleplay-sim-icon{width:72px;height:72px;margin-bottom:17px;font-size:34px}#app .atc-roleplay-sim-info h3{font-size:21px}#app .atc-roleplay-sim-open{width:100%}}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
@@ -361,7 +374,28 @@ function showEmptySection(titleAr,titleEn){
     '<button class="back-btn" onclick="showCourseOptions()">' + (ar?'رجوع':'Back') + '</button></div>';
 }
 function showVideos(){showEmptySection('المقاطع التعليمية','Video Lessons');}
-function showGame(){showEmptySection('تمثيل دور','Role Playing');}
+function showGame(){
+  // ADAS Outlander MY27 is available only in Sales & Marketing > Role Playing.
+  if(selectedQuiz!=='salesmarketing'){
+    showEmptySection('تمثيل دور','Role Playing');
+    return;
+  }
+  var ar=lang==='ar';
+  document.getElementById('app').innerHTML =
+    '<h2>'+(ar?'🎮 تمثيل دور':'🎮 Role Playing')+'</h2>'+
+    '<div class="atc-roleplay-sim-card">'+
+      '<div class="atc-roleplay-sim-icon" aria-hidden="true">🚘</div>'+
+      '<div class="atc-roleplay-sim-info">'+
+        '<div class="atc-roleplay-sim-badge">ADAS · MY27</div>'+
+        '<h3>ADAS — Outlander 2027</h3>'+
+        '<p>'+(ar?'محاكاة تفاعلية لأنظمة المساعدة على القيادة في أوتلاندر موديل 2027.':'Interactive Outlander MY27 driver-assistance systems simulation.')+'</p>'+
+        '<a class="atc-roleplay-sim-open" href="roleplay/Outlander_MY27_ADAS.html" target="_blank" rel="noopener noreferrer">'+
+          (ar?'🚀 تشغيل المحاكاة ↗':'🚀 Open simulation ↗')+
+        '</a>'+
+      '</div>'+
+    '</div>'+
+    '<button class="back-btn" onclick="showCourseOptions()">'+(ar?'↩ رجوع إلى محتويات الدورة':'← Back to course contents')+'</button>';
+}
 function showSAQuizzesRoot(){
   if(window.ATCAdmin){return window.ATCAdmin.studentList();}
   showEmptySection('الاختبارات','Quizzes');

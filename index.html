@@ -390,7 +390,7 @@ function showEmptySection(titleAr,titleEn){
     '<p>'+(ar?'لا يوجد محتوى مضاف حالياً. ستظهر المواد هنا بعد إضافتها من إدارة مركز التدريب.':'No content has been added yet. Training staff can add it later.')+'</p>' +
     '<button class="back-btn" onclick="showCourseOptions()">' + (ar?'رجوع':'Back') + '</button></div>';
 }
-function showVideos(){showEmptySection('المقاطع التعليمية','Video Lessons');}
+function showVideos(){if(window.ATCAdmin?.studentVideos)return window.ATCAdmin.studentVideos();showEmptySection('المقاطع التعليمية','Video Lessons');}
 function showGame(){
   // ADAS Outlander MY27 is available only in Sales & Marketing > Role Playing.
   if(selectedQuiz!=='salesmarketing'){
@@ -1741,10 +1741,45 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close2025Das
   padding:8px!important;min-height:39px;margin:0!important;font-size:12px;white-space:nowrap;
 }
 @media(max-width:650px){.atc-panel .atc-results-table .atc-column-input{font-size:16px;min-width:113px;height:43px}}
+
+
+/* Google Drive training videos — responsive, inside ATC. */
+.atc-video-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid #dae4f0;border-radius:16px;background:#fff;padding:18px;margin:13px 0;box-shadow:0 5px 22px rgba(30,46,73,.035)}
+.atc-video-card-symbol{width:65px;height:65px;display:grid;place-items:center;flex:0 0 65px;font-size:31px;background:linear-gradient(125deg,#182941,#3a1b2b);color:#fff;border-radius:13px}
+.atc-video-card-copy{min-width:190px;flex:1}.atc-video-card-copy h3{margin:0 0 5px;font-size:16px;color:#16293f;overflow-wrap:anywhere}.atc-video-card-copy p{font-size:13px;line-height:1.7;color:#64748b;margin:5px 0}.atc-video-card-copy small{color:#64748b;font-weight:700}
+.atc-video-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.atc-video-actions button{width:auto!important;min-height:41px!important;margin:0!important;padding:9px 14px!important;white-space:normal}
+.atc-video-upload-card label{display:block;margin:13px 0;color:#273750;font-weight:700}
+.atc-video-upload-card input,.atc-video-upload-card textarea{width:100%;margin:5px 0 0;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:inherit;color:#172332}
+.atc-video-drop{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:155px;justify-content:center;border:2px dashed #99abc6;border-radius:16px;background:#f2f6fc;cursor:pointer;padding:20px;text-align:center;color:#314864}
+.atc-video-drop:hover,.atc-video-drop.is-over{background:#e5f5ff;border-color:#bf1727}.atc-video-drop:focus-visible{outline:3px solid #1d65c6}
+.atc-video-file-info{font-size:12px;color:#4f6986;font-weight:800;margin:10px 0}
+.atc-video-upload-card progress{display:block;width:100%;height:14px;margin:14px 0;accent-color:#179a73}
+.atc-video-status{border-radius:10px;background:#e8f7ed;color:#116749;line-height:1.7;padding:10px 13px;font-size:12px;overflow-wrap:anywhere}
+.atc-video-status[data-error="1"]{background:#fff0f0;color:#ad1f33}
+.atc-video-help{font-size:12px;color:#64748b;line-height:1.8}
+.atc-video-player{width:100%;position:relative;aspect-ratio:16/9;background:#101522;border-radius:16px;overflow:hidden;margin:12px 0 15px}
+.atc-video-player iframe{width:100%;height:100%;border:0;display:block}
+#app .atc-video-card{direction:inherit}#app .atc-video-actions button{margin:0;max-width:100%;min-width:170px}
+@media(max-width:660px){.atc-video-card{padding:14px;gap:11px}.atc-video-card-symbol{flex-basis:46px;width:46px;height:46px}.atc-video-actions{width:100%}.atc-video-actions button{flex:1;min-width:120px}.atc-video-card-copy{min-width:0}}
+
+
+/* Folder-first video library */
+.atc-video-folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:18px 0 24px}
+.atc-video-folder{background:linear-gradient(155deg,#fff,#eff4fa);border:1px solid #d8e2ef;border-radius:17px;padding:21px;box-shadow:0 8px 28px rgba(31,48,76,.05);min-width:0;display:flex;flex-direction:column;gap:9px}
+.atc-video-folder-icon{width:62px;height:62px;border-radius:15px;background:#e4ebf7;display:grid;place-items:center;font-size:36px}
+.atc-video-folder h3{margin:0;color:#162941;font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.atc-video-folder p{margin:0 0 6px;color:#627187;font-size:12px;flex:1}
+.atc-video-folder button{width:100%;margin:4px 0 0!important;min-width:0!important}
+.atc-video-folder .atc-video-open{background:#a41e35;color:white}
+.atc-video-upload-card{margin-bottom:24px}
+@media(max-width:880px){.atc-video-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.atc-video-folder-grid{grid-template-columns:1fr}.atc-video-folder{padding:16px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 /* Manager-only actions and confirmations */
 #sop-modal-overlay{z-index:22010}
@@ -2044,7 +2079,7 @@ function home(){if(!admin)return login();showPanel('🛠️ لوحة تحكم ا
       <div class="atc-admin-card"><h3>📋 SOP Roadmap</h3><p>خارطة الإجراءات والتدريب في المركز.</p><button type="button" onclick="ATCAdmin.openSopRoadmap()">عرض SOP Roadmap</button></div>
     </div>
   </section>`);autoSyncHistoricAttempts();}
-function track(id){if(!admin)return login();if(adminTrack!==id)strategyState.draft=null;adminTrack=id;let t=tracks.find(t=>t.id===id);showPanel('إدارة · '+t.ar,`<div class="atc-toolbar"><button class="atc-secondary" onclick="ATCAdmin.home()">↩ جميع الأقسام</button><span class="atc-pill">${t.ar}</span></div><h3>اختر الإجراء</h3><div class="atc-card-grid"><div class="atc-admin-card"><h3>📝 الاختبارات</h3><p>إنشاء الاختبارات وتعديلها ونشرها.</p><button onclick="ATCAdmin.listAdmin()">إدارة الاختبارات</button></div><div class="atc-admin-card"><h3>✍️ التصحيح اليدوي</h3><p>مراجعة الإجابات المقالية وتسجيل درجاتها.</p><button onclick="ATCAdmin.review()">فتح التصحيح</button></div><div class="atc-admin-card"><h3>📊 داشبورد الدرجات</h3><p>نتائج المتدربين وإحصائيات الاختبارات.</p><button onclick="ATCAdmin.dashboard()">عرض النتائج</button></div><div class="atc-admin-card"><h3>⭐ تقييم الدورة</h3><p>إنشاء استبيانات تقييم الدورة ونشرها ومتابعة الردود.</p><button onclick="ATCAdmin.evalList()">إدارة التقييمات</button></div><div class="atc-admin-card"><h3>📘 الملفات التدريبية</h3><p>إضافة روابط ملفات PDF على Google Drive ليعرضها المتدرب أو ينزّلها.</p><button onclick="ATCAdmin.materialAdmin()">إدارة ملفات PDF</button></div><div class="atc-admin-card"><h3>📈 Training Strategy</h3><p>الموظفون والمستويات والكورسات وسجل الدرجات ونقاط القوة والضعف.</p><button onclick="ATCAdmin.strategyHome()">إدارة الاستراتيجي</button></div></div>`);}
+function track(id){if(!admin)return login();if(adminTrack!==id)strategyState.draft=null;adminTrack=id;let t=tracks.find(t=>t.id===id);showPanel('إدارة · '+t.ar,`<div class="atc-toolbar"><button class="atc-secondary" onclick="ATCAdmin.home()">↩ جميع الأقسام</button><span class="atc-pill">${t.ar}</span></div><h3>اختر الإجراء</h3><div class="atc-card-grid"><div class="atc-admin-card"><h3>📝 الاختبارات</h3><p>إنشاء الاختبارات وتعديلها ونشرها.</p><button onclick="ATCAdmin.listAdmin()">إدارة الاختبارات</button></div><div class="atc-admin-card"><h3>✍️ التصحيح اليدوي</h3><p>مراجعة الإجابات المقالية وتسجيل درجاتها.</p><button onclick="ATCAdmin.review()">فتح التصحيح</button></div><div class="atc-admin-card"><h3>📊 داشبورد الدرجات</h3><p>نتائج المتدربين وإحصائيات الاختبارات.</p><button onclick="ATCAdmin.dashboard()">عرض النتائج</button></div><div class="atc-admin-card"><h3>⭐ تقييم الدورة</h3><p>إنشاء استبيانات تقييم الدورة ونشرها ومتابعة الردود.</p><button onclick="ATCAdmin.evalList()">إدارة التقييمات</button></div><div class="atc-admin-card"><h3>📘 الملفات التدريبية</h3><p>إضافة روابط ملفات PDF على Google Drive ليعرضها المتدرب أو ينزّلها.</p><button onclick="ATCAdmin.materialAdmin()">إدارة ملفات PDF</button></div><div class="atc-admin-card"><h3>🎬 المقاطع التعليمية</h3><p>رفع الفيديو بالسحب والإفلات إلى Google Drive، ثم النشر أو إلغاء النشر أو الحذف النهائي.</p><button onclick="ATCAdmin.videoAdmin()">إدارة الفيديوهات</button></div><div class="atc-admin-card"><h3>📈 Training Strategy</h3><p>الموظفون والمستويات والكورسات وسجل الدرجات ونقاط القوة والضعف.</p><button onclick="ATCAdmin.strategyHome()">إدارة الاستراتيجي</button></div></div>`);}
 async function listAdmin(){if(!admin)return login();try{let snap=await db.collection('quizzes').where('track','==',adminTrack).get();let rows=snap.docs.map(d=>({id:d.id,...d.data()}));showPanel('📝 اختبارات · '+tracks.find(t=>t.id===adminTrack).ar,`<div class="atc-toolbar"><button class="atc-secondary" onclick="ATCAdmin.track('${adminTrack}')">↩ القسم</button><button onclick="ATCAdmin.edit()">＋ إنشاء اختبار</button></div>${rows.length?rows.map(q=>`<div class="atc-admin-card" style="margin:10px 0"><h3>${escape(q.title)}</h3><span class="atc-pill">${q.published?(q.publicationId?'منشور':'منشور قديم يحتاج إعادة نشر'):'مسودة'}</span> <span class="atc-pill">${q.passwordHash?'🔐 بكلمة مرور':'⚠️ بدون كلمة مرور'}</span> <span class="atc-pill">${q.questions?.length||0} أسئلة</span><div><button onclick="ATCAdmin.edit('${q.id}')">تعديل / تصحيح الإجابات</button><button class="atc-secondary" onclick="ATCAdmin.regradeQuiz('${q.id}')">↻ تحديث الدرجات</button><button class="atc-secondary" onclick="ATCAdmin.toggle('${q.id}',${!q.published})">${q.published?'إلغاء النشر':'نشر'}</button><button class="atc-secondary" onclick="ATCAdmin.remove('${q.id}')">🗑️ حذف الاختبار</button></div></div>`).join(''):notice('لا توجد اختبارات في هذا القسم بعد. اختر إنشاء اختبار للبدء.')}`);}catch(e){err(e);}}
 async function toggle(id,pub){
   if(!admin)return login();
@@ -3985,7 +4020,334 @@ async function strategyPreserveBeforeResultDelete(sub){
   const batch=db.batch();changes.forEach(({ref,payload})=>batch.set(ref,payload,{merge:true}));await batch.commit();
 }
 
-const api={refreshLanguage,strategyRefreshGrades,strategyGradeEdit,strategyGradeSave,strategyGradeNew,strategyGradeNewContinue,strategyHome,strategyLevel,strategyDetails,strategyProfile,strategyToggle,strategyEmployeeEdit,strategyEmployeeSave,strategyEmployeeDelete,strategySaveDetails,strategyPromote,strategyEdit,strategyLevelAdd,strategyLevelRemove,strategyCourseAdd,strategyCourseRemove,strategySaveConfig,hasAdminAccess,openDashboard2025,openDashboard2026,closeDashboard2026,openSopRoadmap,deleteResult,regradeQuiz,evalList,evalRemove,evalEdit,evalRender,evalChange,evalAdd,evalDelete,evalSave,evalPublish,evalStudentList,evalStart,evalSubmit,evalDashboard,evalApplyFilters,evalResetFilters,evalExport,materialAdmin,materialUpload,materialOpen,materialRemove,studentMaterials,open,close,login,logout,home,track,listAdmin,toggle,remove,edit,changeType,addQuestion,deleteQuestion,addOption,removeOption,save,studentList,startQuiz,submitQuiz,review,grade,saveGrade,dashboard,exportCsv,applyGradeFilters,resetGradeFilters};window.ATCAdmin=api;
+/* ATC site-only video folders are Firestore metadata; original videos live in Google Drive. */
+const ATC_DRIVE_BRIDGE = 'https://atc-drive-bridge.2ahmed-e-de.workers.dev';
+const videoStore=()=>db.collection('trainingVideos');
+const videoFolderStore=()=>db.collection('trainingVideoFolders');
+let videoFolderSelectedId='';
+let videoToken='', videoTokenExpiry=0, videoGoogleEmail='', videoSelectedFile=null,
+    videoUploading=false, videoActiveRequest=null, videoCache=new Map(), videoCancelRequested=false;
+const videoMsg=(ar,en)=>ui(ar,en);
+const videoFmtBytes=n=>n>=1073741824?(n/1073741824).toFixed(2)+' GB':(n/1048576).toFixed(1)+' MB';
+const videoTimestamp=()=>firebase.firestore.FieldValue.serverTimestamp();
+const videoHasToken=()=>true; // Central Google Drive is authorized on Cloudflare; no trainer Google OAuth.
+const videoFileIdValid=s=>/^[a-zA-Z0-9_-]{8,200}$/.test(String(s||''));
+function videoInform(message,bad=false){
+ const el=$('atc-video-status');if(el){el.textContent=message;el.dataset.error=bad?'1':'0';}
+}
+function videoAccountEmail(){return videoMsg('حساب Google Drive المركزي','Central Google Drive');}
+function videoDrop(ev){ev.preventDefault();ev.stopPropagation();$('atc-video-drop')?.classList.remove('is-over');if(ev.dataTransfer?.files?.length)videoPick(ev.dataTransfer.files[0]);}
+function videoPick(file){
+ if(!file)return;
+ const valid=/^video\//.test(file.type)||/\.(mp4|mov|m4v|webm|mkv)$/i.test(file.name);
+ if(!valid){videoInform(videoMsg('اختر ملف فيديو صالحًا.','Select a valid video file.'),true);return;}
+ videoSelectedFile=file;
+ const title=$('atc-video-title');if(title&&!title.value.trim())title.value=file.name.replace(/\.[^.]+$/,'');
+ const info=$('atc-video-file-info');if(info)info.textContent=`${file.name} · ${videoFmtBytes(file.size)}`;
+ videoInform(videoMsg('الفيديو جاهز للرفع، وسيبقى مسودة غير منشورة.','Ready to upload; the video will remain a private draft.'));
+}
+function videoPickInput(ev){videoPick(ev.target.files?.[0]);}
+async function videoConnect(){
+ videoInform(videoMsg('اتصال Google Drive المركزي يدار من خلال Cloudflare، ولا يحتاج المدرب تسجيل دخول Google.','Central Drive is managed by Cloudflare. Trainers do not sign into Google.'));
+}
+function videoDisconnect(){videoConnect();}
+async function videoBridge(path,body){
+ const authenticated=firebase.auth().currentUser;
+ if(!authenticated)throw new Error(videoMsg('يجب تسجيل الدخول إلى Admin.','Please sign in to Admin.'));
+ const token=await authenticated.getIdToken();
+ const response=await fetch(ATC_DRIVE_BRIDGE+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
+ let data={};try{data=await response.json();}catch(_){}
+ if(!response.ok)throw new Error(data.error||'ATC Drive Bridge HTTP '+response.status);
+ return data;
+}
+
+async function videoDrive(path,options={}){
+ throw new Error('Legacy direct Google Drive API is disabled. Use the ATC central bridge.');
+}
+async function videoStartResumable(file,title){
+ const extension=file.name.match(/\.[a-zA-Z0-9]{2,6}$/)?.[0]||'.mp4';
+ const mime=file.type&&file.type.startsWith('video/')?file.type:'video/mp4';
+ const result=await videoBridge('/api/upload/start',{name:title+extension,size:file.size,mimeType:mime});
+ if(!result.ticket)throw new Error('ATC Drive Bridge did not return upload authorization');
+ return result.ticket;
+}
+function videoSendChunk(ticket,file,start,end){
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();videoActiveRequest=xhr;
+  xhr.open('PUT',ATC_DRIVE_BRIDGE+'/api/upload/chunk',true);xhr.timeout=180000;
+  xhr.setRequestHeader('Content-Type','application/octet-stream');
+  xhr.setRequestHeader('Content-Range',`bytes ${start}-${end-1}/${file.size}`);
+  xhr.setRequestHeader('X-ATC-Upload-Ticket',ticket);
+  xhr.upload.onprogress=e=>{
+   if(!e.lengthComputable)return;
+   const n=start+e.loaded,pct=Math.min(99,Math.round(n/file.size*100));
+   const bar=$('atc-video-progress');if(bar)bar.value=pct;
+   videoInform(`${videoMsg('جارٍ رفع الفيديو','Uploading video')} — ${pct}% (${videoFmtBytes(n)} / ${videoFmtBytes(file.size)})`);
+  };
+  xhr.onerror=()=>reject(new Error('Network problem during video upload'));
+  xhr.ontimeout=()=>reject(new Error('Video upload timed out'));
+  xhr.onabort=()=>reject(new Error('Upload cancelled'));
+  xhr.onload=()=>{
+   if(xhr.status===308){const m=(xhr.getResponseHeader('Range')||'').match(/-(\d+)$/);resolve({next:m?Number(m[1])+1:end});}
+   else if(xhr.status===200||xhr.status===201){try{const obj=JSON.parse(xhr.responseText);if(!videoFileIdValid(obj.id))throw Error('Missing Drive file ID');resolve({done:obj});}catch(e){reject(e);}}
+   else {let d;try{d=JSON.parse(xhr.responseText)}catch(_){d={}}reject(new Error(d.error||'ATC Drive Bridge upload error '+xhr.status));}
+  };
+  xhr.send(file.slice(start,end));
+ });
+}
+async function videoQueryOffset(ticket,file){
+ const r=await fetch(ATC_DRIVE_BRIDGE+'/api/upload/status',{method:'POST',headers:{'X-ATC-Upload-Ticket':ticket}});
+ if(r.status===308){const m=(r.headers.get('Range')||'').match(/-(\d+)$/);return {next:m?Number(m[1])+1:0};}
+ if(r.status===200||r.status===201)return {done:await r.json()};
+ let d;try{d=await r.json()}catch(_){d={}}
+ throw new Error(d.error||'ATC upload status error '+r.status);
+}
+async function videoUploadResumable(file,title){
+ const ticket=await videoStartResumable(file,title),chunk=8*1024*1024;
+ let position=0,failures=0;
+ while(position<file.size){
+  if(videoCancelRequested)throw Error('Upload cancelled');
+  const end=Math.min(position+chunk,file.size);
+  try{
+   const response=await videoSendChunk(ticket,file,position,end);
+   if(response.done)return response.done;
+   if(response.next<=position)throw Error('Google Drive did not advance the upload');
+   position=response.next;failures=0;
+  }catch(e){
+   if(videoCancelRequested)throw e;
+   if(++failures>3)throw e;
+   await new Promise(r=>setTimeout(r,650*failures));
+   const status=await videoQueryOffset(ticket,file);
+   if(status.done)return status.done;
+   position=status.next;
+  }
+ }
+ throw Error('Google Drive did not confirm the completed upload');
+}
+
+async function videoUpload(){
+ if(!hasAdminAccess())return login();
+ if(videoUploading)return;
+ const title=String($('atc-video-title')?.value||'').trim();
+ const description=String($('atc-video-description')?.value||'').trim();
+ if(!videoSelectedFile)return videoInform(videoMsg('اختر فيديو بالسحب أو بالضغط على Browse.','Choose a video to upload.'),true);
+ if(title.length<2||title.length>150)return videoInform(videoMsg('اكتب عنوانًا من حرفين إلى 150 حرفًا.','Enter a title between 2 and 150 characters.'),true);
+ if(description.length>1200)return videoInform(videoMsg('الوصف طويل جدًا.','Description must be under 1200 characters.'),true);
+
+ if(!confirm(videoMsg('رفع هذا الفيديو بجودته الأصلية إلى Drive كمسودة خاصة؟','Upload this video to Drive at its original quality as a private draft?')))return;
+ const file=videoSelectedFile,track=adminTrack,folderId=videoFolderSelectedId;
+ if(!videoFileIdValid(folderId))return videoInform(videoMsg('افتح المجلد المطلوب قبل رفع الفيديو.','Open a folder before uploading a video.'),true);
+ videoUploading=true;videoCancelRequested=false;
+ const go=$('atc-video-upload');if(go)go.disabled=true;
+ let newId='';
+ try{
+  const folderSnap=await videoFolderStore().doc(folderId).get();
+  if(!folderSnap.exists||folderSnap.data().track!==track)throw Error(videoMsg('المجلد غير موجود في هذا القسم.','Folder not found in this training track.'));
+  const uploaded=await videoUploadResumable(file,title);
+  newId=String(uploaded.id||'');
+  if(!videoFileIdValid(newId))throw Error('Upload finished but no valid Google Drive file ID was returned');
+  await videoStore().doc(newId).set({track,folderId,title,description,fileId:newId,originalName:file.name,
+    sizeBytes:file.size,mimeType:file.type||'video/mp4',published:false,publicPermissionId:'',
+    createdAt:videoTimestamp(),createdBy:user.uid,updatedAt:videoTimestamp(),updatedBy:user.uid});
+  newId='';videoSelectedFile=null;
+  const bar=$('atc-video-progress');if(bar)bar.value=100;
+  videoInform(videoMsg('✅ تم الرفع كمسودة غير منشورة. يمكنك الضغط على Publish لإتاحته للمتدربين.','✅ Upload complete. The video is private until you press Publish.'));
+  await videoAdminFolder(folderId);
+ }catch(e){
+  // If Firestore rejects the listing, do not silently leave an unlisted private upload consuming storage.
+  if(newId){try{await videoBridge('/api/video/delete',{fileId:newId});}catch(clean){console.warn('Could not clean up unused private Drive video',newId,clean);e.message+=' | Check Drive file ID '+newId+' for manual cleanup.';}}
+  videoInform(e.message||String(e),true);console.error('ATC video upload failed:',e);
+ }finally{videoUploading=false;videoActiveRequest=null;if(go?.isConnected)go.disabled=false;}
+}
+function videoAbortUpload(){if(!videoUploading)return;videoCancelRequested=true;videoActiveRequest?.abort();videoInform(videoMsg('تم إيقاف رفع الفيديو.','Video upload cancelled.'));}
+function videoDrivePreviewUrl(fileId){if(!videoFileIdValid(fileId))throw Error('Invalid video ID');return 'https://drive.google.com/file/d/'+encodeURIComponent(fileId)+'/preview';}
+async function videoGetPublicPermissions(fileId){return [];}
+async function videoPublish(id,publish){
+ if(!hasAdminAccess())return login();
+ if(!videoFileIdValid(id))return;
+ try{
+  const ref=videoStore().doc(id),snap=await ref.get();if(!snap.exists)throw Error('Video entry not found');
+  const data=snap.data();
+  if(!confirm(publish?
+   videoMsg('نشر الفيديو للموظفين؟ سيصبح الرابط قابلًا للمشاركة خارج الموقع.','Publish the video? Anyone holding its link can also view it outside ATC.'):
+   videoMsg('إلغاء نشر الفيديو وسحب صلاحية المشاركة العامة؟','Unpublish and remove public sharing permission?')))return;
+  await videoBridge('/api/video/visibility',{fileId:id,published:publish});
+  await ref.update({published:publish,publicPermissionId:'',updatedAt:videoTimestamp(),updatedBy:user.uid});
+  await videoAdminFolder(String(data.folderId||videoFolderSelectedId));
+ }catch(e){err(e);}
+}
+async function videoDelete(id){
+ if(!hasAdminAccess())return login();
+ if(!videoFileIdValid(id))return;
+ try{
+  const doc=await videoStore().doc(id).get();if(!doc.exists)throw Error('Video no longer exists');
+  const label=doc.data().title||'Video';
+  if(!confirm(videoMsg('حذف «'+label+'» نهائيًا من ATC وGoogle Drive؟ لا يمكن استعادته.','Permanently delete "'+label+'" from ATC and Google Drive? This cannot be undone.')))return;
+  // Only delete Firestore record AFTER Google confirms deletion, avoiding orphaned files.
+  await videoBridge('/api/video/delete',{fileId:id});
+  const folderId=String(doc.data().folderId||videoFolderSelectedId);
+  await videoStore().doc(id).delete();
+  await videoAdminFolder(folderId);
+ }catch(e){err(e);}
+}
+
+async function videoEdit(id){
+ if(!hasAdminAccess())return login();
+ const d=await videoStore().doc(id).get();if(!d.exists)return alert('Video not found');
+ const v=d.data();
+ showPanel(videoMsg('✏️ تعديل الفيديو','✏️ Edit video'),`
+  <div class="atc-toolbar"><button class="atc-secondary" onclick="ATCAdmin.videoAdminFolder('${escape(v.folderId||videoFolderSelectedId)}')">↩ ${videoMsg('الرجوع للمقاطع','Back to videos')}</button></div>
+  <div class="atc-review-card"><label>${videoMsg('عنوان الفيديو','Video title')}<input id="atc-video-edit-title" maxlength="150" value="${escape(v.title)}"></label>
+  <label>${videoMsg('الوصف','Description')}<textarea id="atc-video-edit-description" maxlength="1200" rows="5">${escape(v.description||'')}</textarea></label>
+  <p>${videoMsg('تعديل العنوان والوصف لا يغيّر الفيديو الأصلي في Drive.','Editing details does not alter the original file in Drive.')}</p>
+  <button onclick="ATCAdmin.videoEditSave('${id}')">💾 ${videoMsg('حفظ','Save')}</button></div>`);
+}
+async function videoEditSave(id){
+ if(!hasAdminAccess())return login();
+ const title=String($('atc-video-edit-title')?.value||'').trim();const description=String($('atc-video-edit-description')?.value||'').trim();
+ if(title.length<2||title.length>150||description.length>1200)return alert('Check title/description');
+ try{await videoStore().doc(id).update({title,description,updatedAt:videoTimestamp(),updatedBy:user.uid});const d=await videoStore().doc(id).get();await videoAdminFolder(d.data()?.folderId||videoFolderSelectedId);}catch(e){err(e);}
+}
+function videoLibraryCard(id,v,adminMode){
+ const published=!!v.published;
+ const videoName=escape(v.title||v.originalName||'Video');
+ const badge=published?videoMsg('🟢 منشور','🟢 Published'):videoMsg('🔒 غير منشور','🔒 Draft');
+ const controls=adminMode?`<button type="button" class="atc-secondary" onclick="ATCAdmin.videoPreview('${id}',true)">▶ ${videoMsg('معاينة','Preview')}</button>
+    <button type="button" class="atc-secondary" onclick="ATCAdmin.videoEdit('${id}')">✏️ ${videoMsg('تعديل','Edit')}</button>
+    <button type="button" class="${published?'atc-secondary':'atc-green'}" onclick="ATCAdmin.videoPublish('${id}',${published?'false':'true'})">${published?videoMsg('إلغاء النشر','Unpublish'):videoMsg('نشر','Publish')}</button>
+    <button type="button" class="atc-danger" onclick="ATCAdmin.videoDelete('${id}')">🗑️ ${videoMsg('حذف نهائي','Delete permanently')}</button>`:
+    `<button type="button" onclick="ATCAdmin.videoPreview('${id}',false)">▶ ${videoMsg('مشاهدة المقطع','Watch video')}</button>`;
+ return `<article class="atc-video-card"><div class="atc-video-card-symbol" aria-hidden="true">🎬</div><div class="atc-video-card-copy"><h3>${videoName}</h3>
+    <p>${escape(v.description||'')}</p><small>${badge} · ${videoFmtBytes(Number(v.sizeBytes)||0)}</small></div><div class="atc-video-actions">${controls}</div></article>`;
+}
+function videoFolderCard(id,v,adminMode){
+ const name=escape(v.name||videoMsg('مجلد بدون اسم','Untitled folder'));
+ const click=adminMode?`ATCAdmin.videoAdminFolder('${id}')`:`ATCAdmin.studentVideoFolder('${id}')`;
+ return `<article class="atc-video-folder"><div class="atc-video-folder-icon" aria-hidden="true">📁</div>
+   <h3>${name}</h3><p>${videoMsg('مجلد الفيديوهات التعليمية','Training video folder')}</p>
+   <button class="atc-video-open" type="button" onclick="${click}">📂 ${videoMsg('فتح المجلد','Open folder')}</button>
+   ${adminMode?`<button type="button" class="atc-secondary" onclick="ATCAdmin.videoFolderRename('${id}')">✏️ ${videoMsg('تعديل الاسم','Rename')}</button>`:''}</article>`;
+}
+async function videoCreateFolder(){
+ if(!hasAdminAccess())return login();
+ const name=String($('atc-video-folder-name')?.value||'').trim();
+ if(name.length<2||name.length>100)return alert(videoMsg('اسم المجلد لازم يكون من حرفين إلى 100 حرف.','Folder name must contain 2–100 characters.'));
+ // ATC folders exist ONLY as Firestore metadata. Do not create Drive folders.
+ try{
+  const folderRef=videoFolderStore().doc();
+  await folderRef.set({folderId:folderRef.id,track:adminTrack,name,published:true,
+   createdBy:user.uid,createdAt:videoTimestamp(),updatedAt:videoTimestamp(),updatedBy:user.uid});
+  await videoAdmin();
+ }catch(e){err(e);}
+}
+async function videoFolderRename(folderId){
+ if(!hasAdminAccess())return login();
+ if(!videoFileIdValid(folderId))return;
+ try{
+  const ref=videoFolderStore().doc(folderId);
+  const snap=await ref.get();if(!snap.exists)throw Error('Folder not found');
+  if(snap.data().track!==adminTrack)throw Error('Folder does not belong to this training track');
+  const name=prompt(videoMsg('اكتب اسم المجلد الجديد','Enter a new folder name'),snap.data().name||'');
+  if(name===null)return;
+  const clean=name.trim();if(clean.length<2||clean.length>100)return alert(videoMsg('الاسم لازم يكون من حرفين إلى 100 حرف.','Name must be 2–100 characters.'));
+  await ref.update({name:clean,updatedAt:videoTimestamp(),updatedBy:user.uid});
+  await videoAdmin();
+ }catch(e){err(e);}
+}
+async function videoAdmin(){
+ if(!hasAdminAccess())return login();
+ videoFolderSelectedId='';
+ const trackId=adminTrack;
+ try{
+  const snap=await videoFolderStore().where('track','==',trackId).get();
+  const row=snap.docs.map(d=>[d.id,d.data()]).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
+  showPanel(videoMsg('🎬 المقاطع التعليمية','🎬 Training Videos')+' · '+tracks.find(t=>t.id===trackId)[uiIsEnglish()?'en':'ar'],`
+    <div class="atc-toolbar"><button type="button" class="atc-secondary" onclick="ATCAdmin.track('${trackId}')">↩ ${videoMsg('القسم','Training track')}</button>
+      <span class="atc-pill">☁️ ${videoMsg('تخزين Google Drive مركزي','Central Google Drive storage')}</span></div>
+    <div class="atc-review-card atc-video-upload-card"><h3>📁 ${videoMsg('إنشاء مجلد فيديوهات جديد','Create a video folder')}</h3>
+      <p class="atc-video-help">${videoMsg('هذا مجلد تنظيمي داخل ATC فقط. ما ينشئ مجلدًا في Google Drive. بعد إنشائه افتحه وارفع المقاطع اللي تخصه.','This is an ATC-only folder, not a Google Drive folder. Open it to upload videos to the dedicated Drive account.')}</p>
+      <label>${videoMsg('اسم المجلد','Folder name')}<input type="text" id="atc-video-folder-name" maxlength="100" placeholder="Outlander 2027 – ADAS"></label>
+      <button type="button" onclick="ATCAdmin.videoCreateFolder()">＋ ${videoMsg('إنشاء المجلد','Create folder')}</button></div>
+    <h3>📚 ${videoMsg('مجلدات المقاطع التعليمية','Video folders')} (${row.length})</h3>
+    ${row.length?`<div class="atc-video-folder-grid">${row.map(([id,v])=>videoFolderCard(id,v,true)).join('')}</div>`:notice(videoMsg('ما فيه مجلدات بعد. أنشئ أول مجلد بالأعلى.','No folders yet. Create the first folder above.'))}
+    <p class="atc-video-help">${videoMsg('مجلدات العرض محفوظة في Firestore داخل ATC، والفيديوهات الأصلية فقط محفوظة في Google Drive. اسم المجلد وتصنيفه لا يؤثران على مجلدات Drive.','Folders are virtual ATC categories stored in Firestore. Only the original video files are stored in Google Drive; Drive folders are not created or changed.')}</p>`);
+ }catch(e){console.error(e);showPanel('🎬 Training Videos',notice((e.message||String(e))+' — '+videoMsg('انشر قواعد Firestore الجديدة الخاصة بالمجلدات والمقاطع.','Publish the new Firestore rules for video folders and videos.'),true));}
+}
+async function videoAdminFolder(folderId){
+ if(!hasAdminAccess())return login();
+ if(!videoFileIdValid(folderId))return err(new Error('Invalid folder ID'));
+ try{
+  const folder=await videoFolderStore().doc(folderId).get();
+  if(!folder.exists||folder.data().track!==adminTrack)throw Error(videoMsg('المجلد غير موجود في هذا القسم.','Folder not found in this track.'));
+  videoFolderSelectedId=folderId;
+  const snap=await videoStore().where('folderId','==',folderId).get();
+  const row=snap.docs.map(d=>[d.id,d.data()]).sort((a,b)=>(b[1].createdAt?.seconds||0)-(a[1].createdAt?.seconds||0));
+  showPanel('📁 '+folder.data().name,`
+    <div class="atc-toolbar"><button type="button" class="atc-secondary" onclick="ATCAdmin.videoAdmin()">↩ ${videoMsg('كل المجلدات','All folders')}</button>
+      <span class="atc-pill">☁️ ${videoMsg('بدون تسجيل دخول Google','No trainer Google login required')}</span></div>
+    <div class="atc-review-card atc-video-upload-card">
+      <h3>${videoMsg('رفع مقطع داخل المجلد','Upload a video into this folder')}: ${escape(folder.data().name)}</h3>
+      <p>${videoMsg('اسحب الفيديو بجودته الأصلية. المجلد هنا للتنظيم في ATC فقط؛ الملف يُرفع إلى حساب Google Drive المخصص. يبقى غير منشور حتى تضغط نشر.','Upload the original video without compression. The folder organizes it only in ATC; the file goes to your dedicated Google Drive account and stays unpublished until you publish it.')}</p>
+      <div class="atc-video-drop" id="atc-video-drop" role="button" tabindex="0" ondragover="event.preventDefault();this.classList.add('is-over')" ondragleave="this.classList.remove('is-over')" ondrop="ATCAdmin.videoDrop(event)" onclick="document.getElementById('atc-video-file-input').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+         <span style="font-size:38px">🎬</span><strong>${videoMsg('اسحب الفيديو هنا أو اضغط لاختيار الملف','Drop video here or click to browse')}</strong><span>MP4 · MOV · WebM · MKV</span></div>
+      <input id="atc-video-file-input" type="file" accept="video/*,.mkv,.m4v" style="display:none" onchange="ATCAdmin.videoPickInput(event)">
+      <div id="atc-video-file-info" class="atc-video-file-info"></div>
+      <label>${videoMsg('اسم المقطع','Video title')}<input id="atc-video-title" maxlength="150" placeholder="Outlander MY27 — Driving Assist"></label>
+      <label>${videoMsg('وصف المقطع (اختياري)','Description (optional)')}<textarea id="atc-video-description" maxlength="1200" rows="2"></textarea></label>
+      <progress id="atc-video-progress" value="0" max="100" aria-label="Upload progress"></progress>
+      <div class="atc-video-actions"><button id="atc-video-upload" type="button" onclick="ATCAdmin.videoUpload()">⬆ ${videoMsg('رفع الفيديو','Upload video')}</button>
+         <button class="atc-secondary" onclick="ATCAdmin.videoAbortUpload()">${videoMsg('إلغاء الرفع','Cancel upload')}</button></div>
+      <p id="atc-video-status" class="atc-video-status" aria-live="polite">${videoMsg('يُرفع الفيديو إلى حساب Google المركزي عند اكتمال إعداد Cloudflare.','Video uploads use the centrally connected Google account once Cloudflare setup is complete.')}</p>
+    </div><h3>🎞️ ${videoMsg('المقاطع داخل المجلد','Videos in this folder')} (${row.length})</h3>
+    ${row.length?row.map(([id,v])=>videoLibraryCard(id,v,true)).join(''):notice(videoMsg('ما فيه مقاطع في هذا المجلد.','This folder has no videos yet.'))}
+    <p class="atc-video-help">${videoMsg('ملاحظة: مشغل Google Drive قد يظهر علامته التجارية. الحذف النهائي يزيل الملف نفسه من Drive.','Google Drive may show branding in its player. Permanent deletion also removes the original file from Drive.')}</p>`);
+ }catch(e){err(e);}
+}
+async function studentVideos(){
+ if(!start())return showStudentPanel(videoMsg('🎬 المقاطع التعليمية','🎬 Video Lessons'),notice(videoMsg('تعذر الاتصال بقاعدة البيانات.','Could not connect to Firebase.'),true));
+ const trackId=window.selectedQuiz||'serviceadvisor';
+ showStudentPanel(videoMsg('📁 مجلدات المقاطع','📁 Video Folders'),notice(videoMsg('جارٍ تحميل المجلدات...','Loading folders...')));
+ try{
+  await ensureStudent();
+  const snap=await videoFolderStore().where('track','==',trackId).where('published','==',true).get();
+  const row=snap.docs.map(d=>[d.id,d.data()]).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
+  showStudentPanel(videoMsg('📁 مجلدات المقاطع التعليمية','📁 Training Video Folders'),
+      row.length?`<div class="atc-video-folder-grid">${row.map(([id,v])=>videoFolderCard(id,v,false)).join('')}</div>`:notice(videoMsg('ما فيه مجلدات تعليمية متاحة حاليًا.','No video folders are available yet.')));
+ }catch(e){console.error(e);showStudentPanel('📁 Video Folders',notice(e.message||String(e),true));}
+}
+async function studentVideoFolder(folderId){
+ if(!start())return;
+ if(!videoFileIdValid(folderId))return;
+ showStudentPanel('🎬 Video Lessons',notice(videoMsg('جارٍ تحميل المقاطع...','Loading videos...')));
+ try{
+  await ensureStudent();
+  const folder=await videoFolderStore().doc(folderId).get();
+  if(!folder.exists||!folder.data().published||folder.data().track!==(window.selectedQuiz||'serviceadvisor'))throw Error(videoMsg('المجلد غير متاح.','Folder not available.'));
+  const snap=await videoStore().where('folderId','==',folderId).where('published','==',true).get();
+  const videos=snap.docs.map(d=>[d.id,d.data()]).filter(([id,v])=>v.track===folder.data().track).sort((a,b)=>(b[1].createdAt?.seconds||0)-(a[1].createdAt?.seconds||0));
+  showStudentPanel('📁 '+folder.data().name,
+   `<div class="atc-toolbar"><button type="button" class="atc-secondary" onclick="ATCAdmin.studentVideos()">↩ ${videoMsg('المجلدات','All folders')}</button></div>`+
+   (videos.length?videos.map(([id,v])=>videoLibraryCard(id,v,false)).join(''):notice(videoMsg('ما فيه مقاطع منشورة داخل المجلد.','No published videos in this folder yet.'))));
+ }catch(e){console.error(e);showStudentPanel('🎬 Video Lessons',notice(e.message||String(e),true));}
+}
+async function videoPreview(id,adminMode){
+ try{
+  if(!videoFileIdValid(id))throw Error('Invalid video ID');
+  if(!start())throw Error('Firebase unavailable');
+  if(adminMode){if(!hasAdminAccess())return login();}else await ensureStudent();
+  const doc=await videoStore().doc(id).get();
+  if(!doc.exists||(!adminMode&&!doc.data().published))throw Error(videoMsg('هذا المقطع غير متاح.','Video unavailable.'));
+  const v=doc.data();
+  const preview=`<div class="atc-video-player"><iframe title="${escape(v.title)}" src="${videoDrivePreviewUrl(id)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <p>${escape(v.description||'')}</p><small>${videoMsg('قد تظهر بعض عناصر Google Drive داخل المشغل.','Google Drive controls or branding may appear in the embedded player.')}</small>`;
+  const back=adminMode?`ATCAdmin.videoAdminFolder('${v.folderId||videoFolderSelectedId}')`:`ATCAdmin.studentVideoFolder('${v.folderId||''}')`;
+  const content=`<div class="atc-toolbar"><button type="button" class="atc-secondary" onclick="${back}">↩ ${videoMsg('الرجوع لمقاطع المجلد','Back to folder videos')}</button></div>`+preview;
+  if(adminMode)showPanel('▶ '+v.title,content+(v.published?'':notice(videoMsg('المقطع غير المنشور قد لا يظهر في مشغل Google إلا لصاحب حساب Google.','Private drafts may not play unless the owner Google account is logged in.'))));
+  else showStudentPanel('▶ '+v.title,content);
+ }catch(e){err(e);}
+}
+
+  const api={videoAdmin,videoAdminFolder,videoCreateFolder,videoFolderRename,studentVideoFolder,videoConnect,videoDisconnect,videoDrop,videoPickInput,videoUpload,videoAbortUpload,videoPublish,videoDelete,videoEdit,videoEditSave,studentVideos,videoPreview,refreshLanguage,strategyRefreshGrades,strategyGradeEdit,strategyGradeSave,strategyGradeNew,strategyGradeNewContinue,strategyHome,strategyLevel,strategyDetails,strategyProfile,strategyToggle,strategyEmployeeEdit,strategyEmployeeSave,strategyEmployeeDelete,strategySaveDetails,strategyPromote,strategyEdit,strategyLevelAdd,strategyLevelRemove,strategyCourseAdd,strategyCourseRemove,strategySaveConfig,hasAdminAccess,openDashboard2025,openDashboard2026,closeDashboard2026,openSopRoadmap,deleteResult,regradeQuiz,evalList,evalRemove,evalEdit,evalRender,evalChange,evalAdd,evalDelete,evalSave,evalPublish,evalStudentList,evalStart,evalSubmit,evalDashboard,evalApplyFilters,evalResetFilters,evalExport,materialAdmin,materialUpload,materialOpen,materialRemove,studentMaterials,open,close,login,logout,home,track,listAdmin,toggle,remove,edit,changeType,addQuestion,deleteQuestion,addOption,removeOption,save,studentList,startQuiz,submitQuiz,review,grade,saveGrade,dashboard,exportCsv,applyGradeFilters,resetGradeFilters};window.ATCAdmin=api;
 /* All historical hardcoded training content has been removed. Dynamic content comes only from Firestore. */
 window.showSAQuizzesRoot=function(){studentList();};
 window.showContent=function(){studentMaterials();};

@@ -47,6 +47,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f39d
 .side-title{font-size:15px;font-weight:800;margin:0 0 7px}.side-desc{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 19px}.side-label{font-size:11px;color:#8b96a5;font-weight:700;margin:17px 0 9px}
 .quick-link{width:100%;display:flex;align-items:center;gap:11px;background:transparent;border:0;border-radius:11px;padding:12px 10px;text-align:start;font-size:13px;color:#546174;font-weight:700;transition:.2s}.quick-link:hover,.quick-link.current{background:#fff1f2;color:#a8192a}.quick-link .ico{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f5f6f9;font-size:17px}.quick-link.current .ico{background:#ffe1e5}
 .help-card{margin-top:17px;border:1px solid #f1d8dc;background:#fff7f8;border-radius:15px;padding:15px}.help-card strong{color:#9e1b2c;font-size:12px}.help-card p{color:#7c6570;font-size:12px;line-height:1.9;margin:7px 0 0}
+.atc-public-info{max-width:680px;margin:18px auto 0;color:#475569;font:14px/1.8 Tahoma,Arial,sans-serif;padding:0 12px 14px}
+.atc-public-info a{display:inline-block;color:#982238;text-decoration:underline;text-underline-offset:3px;padding:6px}
+html[lang=en] .atc-public-info [lang=ar],html:not([lang=en]) .atc-public-info [lang=en]{display:none}
 .site-footer{text-align:center;font-size:12px;color:#8a95a3;padding:27px 0 5px}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.side-panel{display:none}.hero-art{opacity:.35;left:5%}.hero-content{max-width:85%}}
 @media(max-width:640px){.header-inner{padding:12px 17px;min-height:70px}.brand-mark{height:43px;width:43px;font-size:15px;border-radius:12px}.brand-name{font-size:14px}.brand-sub,.header-tag,.brand-logo{display:none}.lang-switch button{padding:7px 9px;min-width:56px;font-size:11px}.page-shell{padding:18px 13px 35px}.hero{min-height:220px;padding:27px 24px;border-radius:20px}.hero h1{font-size:28px}.hero p{font-size:13px}.hero-art{display:none}.hero-content{max-width:100%}.content-top{margin:26px 4px 14px}.content-heading{font-size:20px}.section-chip{display:none}.container{grid-template-columns:1fr;padding:17px;border-radius:18px;gap:11px;min-height:230px}.container h2{font-size:17px}.container>button{min-height:67px;padding:15px 16px 15px 35px;font-size:14px}.container>iframe{min-height:450px;height:68vh}}
@@ -114,6 +117,35 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f39d
 .atc-empty-icon{font-size:46px;margin-bottom:12px}
 .atc-empty-panel p{color:#64748b;font-size:15px;line-height:1.8;margin:0 0 20px}
 .atc-password-help{font-size:12px;color:#64748b;line-height:1.8;margin:4px 0 12px}
+.atc-panel label.atc-score-toggle{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #d8e2ef;border-radius:12px;background:#f7f9fc;margin:8px 0 14px;cursor:pointer}
+.atc-score-toggle-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.atc-score-toggle-copy small{color:#64748b;font-size:12px;font-weight:400;line-height:1.55}
+.atc-panel input.atc-score-switch{appearance:none;-webkit-appearance:none;position:relative;flex:none;display:inline-block;width:48px!important;height:27px!important;min-width:48px;padding:0!important;margin:0!important;border:0!important;border-radius:20px;background:#8a96a6;cursor:pointer;transition:background .2s}
+.atc-score-switch:checked{background:#198754!important}
+.atc-score-switch::before{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.atc-score-switch:checked::before{transform:translateX(21px)}
+.atc-score-switch:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.atc-submitted-score{text-align:center;border:1px solid #cde6d8;background:#f1faf5;border-radius:14px;padding:20px;margin:12px 0}
+.atc-submitted-score strong{display:block;color:#176d45;font-size:clamp(26px,5vw,38px);line-height:1.35;margin:6px 0;direction:ltr}
+.atc-submitted-score p{margin:8px 0 0;line-height:1.7}
+.atc-score-details{margin:14px 0 0;text-align:start}
+.atc-score-details summary{display:table;margin:0 auto;padding:7px 14px;border:1px solid #b8c8d6;border-radius:8px;background:#fff;color:#243952;font-size:13px;font-weight:700;cursor:pointer;list-style:none}
+.atc-score-details summary::-webkit-details-marker{display:none}
+.atc-score-details summary:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.atc-score-details summary .atc-details-close,.atc-score-details[open] summary .atc-details-open{display:none}
+.atc-score-details[open] summary .atc-details-close{display:inline}
+.atc-score-review-list{display:grid;gap:10px;margin:15px 0 0}
+.atc-score-review-item{border:1px solid #d8e2ef;background:#fff;border-radius:10px;padding:12px 14px}
+.atc-score-review-item h4{font-size:15px;margin:0 0 8px;color:#17233a;line-height:1.6;overflow-wrap:anywhere}
+.atc-score-review-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.atc-score-review-status{font-weight:700;font-size:12px;padding:4px 9px;border-radius:7px;background:#edf1f5;color:#526375}
+.atc-score-review-item[data-status="correct"] .atc-score-review-status{background:#ddf5e7;color:#176d45}
+.atc-score-review-item[data-status="incorrect"] .atc-score-review-status{background:#ffe6e9;color:#a51f35}
+.atc-score-review-item[data-status="pending_manual"] .atc-score-review-status{background:#fff1d6;color:#855000}
+.atc-score-review-points{font-size:12px;font-weight:700;color:#475569}
+.atc-score-review-answer{font-size:13px;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.atc-score-review-answer-label{font-size:12px;color:#64748b;margin-bottom:4px}
+.atc-score-review-answer+ .atc-score-review-answer{margin-top:4px}
 .atc-password-gate{max-width:540px;margin:12px auto}
 .atc-password-gate p{line-height:1.8}
 #atc-quiz-password-status{color:#b42338}
@@ -337,7 +369,11 @@ body.atc-adas-open{overflow:hidden!important}
   </div></section>
   <div class="content-top"><div><h2 class="content-heading" id="sectionTitle">البرامج التدريبية</h2></div></div>
   <div class="workspace"><section class="container" id="app" aria-live="polite"></section></div>
-  <footer class="site-footer"><button type="button" class="atc-admin-entry" onclick="ATCAdmin.open()">🔐 <span>Admin · الإدارة</span></button></footer>
+  <footer class="site-footer"><button type="button" class="atc-admin-entry" onclick="ATCAdmin.open()">🔐 <span>Admin · الإدارة</span></button>
+<div class="atc-public-info">
+<span lang="ar" dir="rtl">يوفر مركز التدريب ATC للموظفين مواد تدريبية واختبارات وتقييمات. يستخدم المدربون حساب المركز في Google Drive لرفع المقاطع وإدارة مشاركتها.</span>
+<span lang="en" dir="ltr">ATC Training Center provides staff training materials, quizzes and course evaluations. Trainers use the center’s Google Drive account to upload videos and manage sharing.</span>
+<nav aria-label="ATC"><a href="https://ahmedalshamrani360-oss.github.io/ATC/privacy.html"><span lang="ar">سياسة الخصوصية</span><span lang="en">Privacy policy</span></a> · <a href="https://ahmedalshamrani360-oss.github.io/ATC/terms.html"><span lang="ar">شروط الاستخدام</span><span lang="en">Terms of use</span></a></nav></div></footer>
 </main>
 <script>
 /* ATC clean launch: no historical course content or fixed access passwords. */
@@ -1885,6 +1921,8 @@ const atcLocalePairs = [
  ['إنشاء اختبار','Create quiz'],['عنوان الاختبار','Quiz title'],['تعليمات الاختبار','Quiz instructions'],['كلمة مرور المتدربين للاختبار','Quiz access password'],
  ['أي كلمة أو رقم من حرف واحد على الأقل','Any word or code (1 character minimum)'],['اتركها فارغة للإبقاء على الحالية','Leave blank to keep the existing password'],
  ['يمكن للمدرب تغيير كلمة مرور الاختبار، ولا يتأثر بها تصحيح الإجابات المحفوظة.','Changing the quiz password does not affect previously saved answers or grades.'],
+ ['إظهار الدرجة للمتدرب بعد الإرسال','Show score to trainee after submission'],
+ ['عند التفعيل تظهر الدرجة الموضوعية بعد الإرسال. الأسئلة المقالية تحتاج إلى تصحيح المدرب.','When enabled, the objective score appears after submission. Essays require trainer grading.'],
  ['إضافة سؤال','Add question'],['حذف السؤال','Delete question'],['نص السؤال','Question text'],['نوع السؤال','Question type'],
  ['اختيار من متعدد','Multiple choice'],['اختيار إجابة واحدة','Single correct answer'],['اختيار عدة إجابات صحيحة','Multiple correct answers'],['صح أو خطأ','True / False'],['مقالي','Essay'],['صح','True'],['خطأ','False'],
  ['الإجابة الصحيحة','Correct answer'],['إجابة صحيحة','Correct'],['اختر كل الإجابات الصحيحة (يمكن اختيار أكثر من إجابة).','Select all correct answers (you may select more than one).'],['اختر كل الإجابات الصحيحة (يمكن اختيار أكثر من إجابة). يُحتسب السؤال صحيحًا فقط إذا حددت جميع الإجابات الصحيحة دون إضافات.','Select all correct answers. Full credit requires all correct options and no extra choices.'],['يُحتسب السؤال صحيحًا فقط إذا حددت جميع الإجابات الصحيحة دون إضافات.','Full credit requires selecting all and only the correct answers.'],['اختر الإجابات الصحيحة','Select correct answers'],['اختر إجابة واحدة','Select one answer'],['اختر كل الإجابات الصحيحة','Select all correct answers'],['الخيارات · اختر الإجابتين الصحيحتين أو أكثر','Options · select at least two correct answers'],['إجابة السؤال إجبارية','Required question'],['الخيارات · اختر الإجابة الصحيحة','Options · select the correct answer'],
@@ -2154,6 +2192,7 @@ async function edit(id){
       <label>عنوان الاختبار<input id="atc-quiz-title" maxlength="130" value="${escape(q?.title||'')}"></label>
       <label>تعليمات الاختبار<textarea id="atc-quiz-intro" rows="2">${escape(q?.intro||'')}</textarea></label>
       <label>كلمة مرور المتدربين للاختبار<input id="atc-quiz-access" type="password" minlength="1" maxlength="100" autocomplete="new-password" placeholder="${editing?'اتركها فارغة للإبقاء على الحالية':'أي كلمة أو رقم من حرف واحد على الأقل'}" ${editing?'':'required'}></label>
+      <label class="atc-score-toggle"><span class="atc-score-toggle-copy"><strong>إظهار الدرجة للمتدرب بعد الإرسال</strong><small>عند التفعيل تظهر الدرجة الموضوعية بعد الإرسال. الأسئلة المقالية تحتاج إلى تصحيح المدرب.</small></span><input class="atc-score-switch" id="atc-quiz-show-score" type="checkbox" role="switch" aria-label="إظهار الدرجة للمتدرب بعد الإرسال" ${q?.showScoreOnSubmit===true?'checked':''}></label>
       <p class="atc-password-help">يمكن للمدرب تغيير كلمة مرور الاختبار، ولا يتأثر بها تصحيح الإجابات المحفوظة.</p>
       ${lockedMsg}<p class="atc-note">${formEditHelp()}</p>
       <div id="atc-questions-editor"></div>
@@ -2291,6 +2330,7 @@ async function save(){
   try{
     syncAll();
     const title=$('atc-quiz-title').value.trim(),intro=$('atc-quiz-intro').value.trim(),accessPass=$('atc-quiz-access').value;
+    const showScoreOnSubmit=$('atc-quiz-show-score').checked;
     if(!title)throw Error('اكتب عنوان الاختبار.');
     validateQuizKeyData(questions);
     const ref=editing?db.collection('quizzes').doc(editing):db.collection('quizzes').doc();
@@ -2304,7 +2344,7 @@ async function save(){
     if(exists&&changed&&!confirm('ستُعاد درجات جميع المتدربين السابقين لهذا الاختبار — حتى دورات النشر القديمة — اعتمادًا على الإجابة الصحيحة والدرجة الجديدة. سيتم الحفاظ على درجات المقال المصححة يدويًا. هل تريد المتابعة؟'))return;
     if(saveButton){saveButton.disabled=true;saveButton.textContent='جارٍ حفظ التصحيح...';}
     const now=firebase.firestore.FieldValue.serverTimestamp();
-    const doc={track:adminTrack,title,intro,published:previous?.published||false,
+    const doc={track:adminTrack,title,intro,showScoreOnSubmit,published:previous?.published||false,
       publicationId:previous?.publicationId||'',attemptIndexReady:previous?.attemptIndexReady===true,questions:questions.map(({correct,...q})=>q),updatedAt:now,updatedBy:user.uid};
     if(!editing)doc.createdAt=now;
     if(accessPass){
@@ -2418,6 +2458,7 @@ async function verifyPublished(info){
     throw Error('تم إلغاء نشر النموذج أو بدأت دورة نشر جديدة. أعد فتحه من القائمة.');
   if(snap.data().attemptIndexReady!==true)
     throw Error('النموذج متوقف مؤقتًا حتى يكتمل فهرسة المحاولات السابقة تلقائيًا عند دخول المدرب. لا يمكن إظهار الأسئلة الآن.');
+  return snap.data();
 }
 function identityForm(form){
   learnerIdentity=null;
@@ -2457,7 +2498,7 @@ async function continueIdentity(form){
 }
 async function saveResponseAtomic(kind,form,info,answers){
   if(!isSameEntry(form))throw Error('بيانات الموظف غير مكتملة. أعد الدخول إلى النموذج.');
-  await verifyPublished(info);
+  const currentForm=await verifyPublished(info);
   if(await isAlreadySubmitted(info))throw Error('سبق تسجيل هذا الرقم الوظيفي في دورة النشر الحالية. لا يمكن إرسال الرد مرة أخرى.');
   const collection=kind==='quiz'?'submissions':'evaluationResponses';
   // Normalize quiz answers at the Firestore write boundary as well, so future
@@ -2475,6 +2516,7 @@ async function saveResponseAtomic(kind,form,info,answers){
   const batch=db.batch();batch.set(db.collection(collection).doc(info.docId),response);
   batch.set(db.collection('attemptMarkers').doc(attemptMarkerId(kind,info.docId)),marker);
   await batch.commit();
+  return currentForm;
 }
 /* Automatic, fail-closed legacy migration. No administrator button is needed.
    A published form from a previous version remains CLOSED until its current
@@ -2616,10 +2658,59 @@ async function submitQuiz(){
     if(missing>=0)throw Error('السؤال '+(missing+1)+' إجباري.');
     if(!confirm('تأكيد إرسال الاختبار؟ لن يمكنك إرساله مرة ثانية بنفس الرقم الوظيفي إلا بعد أن يعيد المدرب نشر الاختبار.'))return;
     if(btn){btn.disabled=true;btn.textContent='جارٍ إرسال الاختبار...';}
-    await saveResponseAtomic('quiz',selectedQuizDoc,learnerIdentity,answers);
+    const attemptId=learnerIdentity.docId;
+    const currentForm=await saveResponseAtomic('quiz',selectedQuizDoc,learnerIdentity,answers);
     learnerIdentity=null;
-    showStudentPanel('تم التسليم ✅',notice('تم حفظ إجاباتك بنجاح، وتم تسجيل المحاولة باسمك ورقمك الوظيفي.'));
+    const scoreEnabled=currentForm.showScoreOnSubmit===true;
+    showStudentPanel(ui('تم التسليم ✅','Submitted ✅'),notice(ui('تم حفظ إجاباتك بنجاح، وتم تسجيل المحاولة باسمك ورقمك الوظيفي.','Your answers have been saved under your name and employee ID.'))+(scoreEnabled?'<div id="atc-submitted-score" aria-live="polite"></div>':''));
+    if(scoreEnabled)await showSubmittedQuizScore(attemptId);
   }catch(e){console.error(e);alert(responseError(e));if(btn?.isConnected){btn.disabled=false;btn.textContent='✅ إرسال الإجابات';}}
+}
+function submittedQuizDetails(details){
+  if(!Array.isArray(details)||!details.length)return '';
+  const labels={
+    correct:ui('✓ إجابة صحيحة','✓ Correct answer'),
+    incorrect:ui('✗ إجابة خاطئة','✗ Incorrect answer'),
+    unanswered:ui('لم تتم الإجابة','Unanswered'),
+    pending_manual:ui('بانتظار تصحيح المدرب','Pending trainer grading')
+  };
+  const format=n=>Number(n.toFixed(2)).toString();
+  return `<details class="atc-score-details"><summary><span class="atc-details-open">${ui('إظهار التفاصيل','Show details')} ▾</span><span class="atc-details-close">${ui('إخفاء التفاصيل','Hide details')} ▴</span></summary><div class="atc-score-review-list">${details.map((item,index)=>{
+    const status=Object.prototype.hasOwnProperty.call(labels,item.status)?item.status:'unanswered';
+    const responses=Array.isArray(item.answer)?item.answer:[];
+    const points=Number.isFinite(item.points)?format(item.points):'—';
+    const earned=Number.isFinite(item.earned)?format(item.earned):'—';
+    return `<article class="atc-score-review-item" data-status="${status}"><div class="atc-score-review-head"><span class="atc-score-review-status">${labels[status]}</span><span class="atc-score-review-points" dir="ltr">${earned} / ${points}</span></div><h4>${index+1}. ${escape(item.prompt||'')}</h4><div class="atc-score-review-answer-label">${ui('إجابتك','Your answer')}</div>${responses.length?responses.map(answer=>`<div class="atc-score-review-answer">${escape(answer)}</div>`).join(''):`<div class="atc-score-review-answer">${ui('لم تتم الإجابة','Unanswered')}</div>`}</article>`;
+  }).join('')}</div></details>`;
+}
+async function showSubmittedQuizScore(attemptId){
+  const container=$('atc-submitted-score');
+  if(!container)return;
+  container.innerHTML=notice(ui('جارٍ حساب الدرجة...','Calculating score...'));
+  try{
+    const token=await auth.currentUser.getIdToken();
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),20000);
+    let response,data;
+    try{
+      response=await fetch(ATC_DRIVE_BRIDGE+'/api/quiz/grade',{
+        method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+        body:JSON.stringify({attemptId}),signal:controller.signal});
+      data=await response.json();
+    }finally{clearTimeout(timeout);}
+    if(!container.isConnected)return;
+    if(!response.ok)throw Error('Score service HTTP '+response.status);
+    if(data.visible===false){container.replaceChildren();return;}
+    if(data.visible!==true||!Number.isFinite(data.score)||!Number.isFinite(data.maxScore)||data.score<0||data.maxScore<0||data.score>data.maxScore)throw Error('Invalid score response');
+    const hasEssay=data.pendingManual===true;
+    const format=n=>Number(n.toFixed(2)).toString();
+    container.innerHTML=`<div class="atc-submitted-score"><div>${hasEssay?ui('درجة الأسئلة المصححة آليًا','Automatically graded score'):ui('درجتك','Your score')}</div>${data.maxScore>0?`<strong>${format(data.score)} / ${format(data.maxScore)}</strong>`:''}<p>${hasEssay?ui('النتيجة النهائية بانتظار تصحيح المدرب للأسئلة المقالية.','Your final score is pending trainer grading of essay questions.'):ui('تم احتساب نتيجة الاختبار.','Your quiz score has been calculated.')}</p>${submittedQuizDetails(data.details)}</div>`;
+  }catch(e){
+    console.warn('ATC quiz score:',e);
+    if(!container.isConnected)return;
+    container.innerHTML=notice(ui('تم حفظ اختبارك. تعذر إظهار الدرجة الآن ويمكنك إعادة المحاولة.','Your quiz is saved. The score is currently unavailable. You can retry.'))+`<button type="button" class="back-btn">${ui('إعادة محاولة عرض الدرجة','Retry showing score')}</button>`;
+    container.querySelector('button').addEventListener('click',()=>showSubmittedQuizScore(attemptId));
+  }
 }
 async function loadAttempts(){let snap=await db.collection('submissions').where('track','==',adminTrack).get();return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));}
 /* The admin is the trusted grading actor on Spark: answer keys are never available
@@ -4146,9 +4237,16 @@ async function videoUpload(){
   const uploaded=await videoUploadResumable(file,title);
   newId=String(uploaded.id||'');
   if(!videoFileIdValid(newId))throw Error('Upload finished but no valid Google Drive file ID was returned');
-  await videoStore().doc(newId).set({track,folderId,title,description,fileId:newId,originalName:file.name,
-    sizeBytes:file.size,mimeType:file.type||'video/mp4',published:false,publicPermissionId:'',
-    createdAt:videoTimestamp(),createdBy:user.uid,updatedAt:videoTimestamp(),updatedBy:user.uid});
+   // Coordinate with folder deletion, including uploads running in other tabs.
+   const parentRef=videoFolderStore().doc(folderId),videoRef=videoStore().doc(newId);
+   await db.runTransaction(async tx=>{
+    const parent=await tx.get(parentRef);
+    if(!parent.exists||parent.data().track!==track)throw Error(videoMsg('تم حذف المجلد أثناء الرفع.','The folder was deleted during the upload.'));
+    tx.set(videoRef,{track,folderId,title,description,fileId:newId,originalName:file.name,
+      sizeBytes:file.size,mimeType:file.type||'video/mp4',published:false,publicPermissionId:'',
+      createdAt:videoTimestamp(),createdBy:user.uid,updatedAt:videoTimestamp(),updatedBy:user.uid});
+    tx.update(parentRef,{updatedAt:videoTimestamp(),updatedBy:user.uid});
+   });
   newId='';videoSelectedFile=null;
   const bar=$('atc-video-progress');if(bar)bar.value=100;
   videoInform(videoMsg('✅ تم الرفع كمسودة غير منشورة. يمكنك الضغط على Publish لإتاحته للمتدربين.','✅ Upload complete. The video is private until you press Publish.'));
@@ -4226,7 +4324,8 @@ function videoFolderCard(id,v,adminMode){
  return `<article class="atc-video-folder"><div class="atc-video-folder-icon" aria-hidden="true">📁</div>
    <h3>${name}</h3><p>${videoMsg('مجلد الفيديوهات التعليمية','Training video folder')}</p>
    <button class="atc-video-open" type="button" onclick="${click}">📂 ${videoMsg('فتح المجلد','Open folder')}</button>
-   ${adminMode?`<button type="button" class="atc-secondary" onclick="ATCAdmin.videoFolderRename('${id}')">✏️ ${videoMsg('تعديل الاسم','Rename')}</button>`:''}</article>`;
+   ${adminMode?`<button type="button" class="atc-secondary" onclick="ATCAdmin.videoFolderRename('${id}')">✏️ ${videoMsg('تعديل الاسم','Rename')}</button>
+    <button type="button" class="atc-danger" onclick="ATCAdmin.videoFolderDelete('${id}')">🗑️ ${videoMsg('حذف المجلد','Delete folder')}</button>`:''}</article>`;
 }
 async function videoCreateFolder(){
  if(!hasAdminAccess())return login();
@@ -4251,6 +4350,28 @@ async function videoFolderRename(folderId){
   if(name===null)return;
   const clean=name.trim();if(clean.length<2||clean.length>100)return alert(videoMsg('الاسم لازم يكون من حرفين إلى 100 حرف.','Name must be 2–100 characters.'));
   await ref.update({name:clean,updatedAt:videoTimestamp(),updatedBy:user.uid});
+  await videoAdmin();
+ }catch(e){err(e);}
+}
+async function videoFolderDelete(folderId){
+ if(!hasAdminAccess())return login();
+ if(!videoFileIdValid(folderId))return;
+ if(videoUploading)return alert(videoMsg('انتظر حتى يكتمل رفع الفيديو أو ألغِ الرفع أولًا.','Wait for the video upload to finish or cancel it first.'));
+ const trackId=adminTrack;
+ try{
+  const ref=videoFolderStore().doc(folderId);
+  const snap=await ref.get({source:'server'});
+  if(!snap.exists||snap.data().track!==trackId)throw Error(videoMsg('المجلد غير موجود في هذا القسم.','Folder not found in this track.'));
+  const hasVideos=async()=>!(await videoStore().where('folderId','==',folderId).limit(1).get({source:'server'})).empty;
+  const notEmpty=()=>Error(videoMsg('لا يمكن حذف مجلد يحتوي على مقاطع. احذف المقاطع من داخل المجلد أولًا.','This folder contains videos. Remove the videos inside it first.'));
+  if(await hasVideos())throw notEmpty();
+  if(!confirm(videoMsg('هل تريد حذف المجلد «'+(snap.data().name||'')+'» نهائيًا؟','Permanently delete the folder "'+(snap.data().name||'')+'"?')))return;
+  await db.runTransaction(async tx=>{
+   const current=await tx.get(ref);
+   if(!current.exists||current.data().track!==trackId)throw Error(videoMsg('المجلد غير موجود.','Folder not found.'));
+   if(await hasVideos())throw notEmpty();
+   tx.delete(ref);
+  });
   await videoAdmin();
  }catch(e){err(e);}
 }
@@ -4347,7 +4468,7 @@ async function videoPreview(id,adminMode){
  }catch(e){err(e);}
 }
 
-  const api={videoAdmin,videoAdminFolder,videoCreateFolder,videoFolderRename,studentVideoFolder,videoConnect,videoDisconnect,videoDrop,videoPickInput,videoUpload,videoAbortUpload,videoPublish,videoDelete,videoEdit,videoEditSave,studentVideos,videoPreview,refreshLanguage,strategyRefreshGrades,strategyGradeEdit,strategyGradeSave,strategyGradeNew,strategyGradeNewContinue,strategyHome,strategyLevel,strategyDetails,strategyProfile,strategyToggle,strategyEmployeeEdit,strategyEmployeeSave,strategyEmployeeDelete,strategySaveDetails,strategyPromote,strategyEdit,strategyLevelAdd,strategyLevelRemove,strategyCourseAdd,strategyCourseRemove,strategySaveConfig,hasAdminAccess,openDashboard2025,openDashboard2026,closeDashboard2026,openSopRoadmap,deleteResult,regradeQuiz,evalList,evalRemove,evalEdit,evalRender,evalChange,evalAdd,evalDelete,evalSave,evalPublish,evalStudentList,evalStart,evalSubmit,evalDashboard,evalApplyFilters,evalResetFilters,evalExport,materialAdmin,materialUpload,materialOpen,materialRemove,studentMaterials,open,close,login,logout,home,track,listAdmin,toggle,remove,edit,changeType,addQuestion,deleteQuestion,addOption,removeOption,save,studentList,startQuiz,submitQuiz,review,grade,saveGrade,dashboard,exportCsv,applyGradeFilters,resetGradeFilters};window.ATCAdmin=api;
+  const api={videoAdmin,videoAdminFolder,videoCreateFolder,videoFolderRename,videoFolderDelete,studentVideoFolder,videoConnect,videoDisconnect,videoDrop,videoPickInput,videoUpload,videoAbortUpload,videoPublish,videoDelete,videoEdit,videoEditSave,studentVideos,videoPreview,refreshLanguage,strategyRefreshGrades,strategyGradeEdit,strategyGradeSave,strategyGradeNew,strategyGradeNewContinue,strategyHome,strategyLevel,strategyDetails,strategyProfile,strategyToggle,strategyEmployeeEdit,strategyEmployeeSave,strategyEmployeeDelete,strategySaveDetails,strategyPromote,strategyEdit,strategyLevelAdd,strategyLevelRemove,strategyCourseAdd,strategyCourseRemove,strategySaveConfig,hasAdminAccess,openDashboard2025,openDashboard2026,closeDashboard2026,openSopRoadmap,deleteResult,regradeQuiz,evalList,evalRemove,evalEdit,evalRender,evalChange,evalAdd,evalDelete,evalSave,evalPublish,evalStudentList,evalStart,evalSubmit,evalDashboard,evalApplyFilters,evalResetFilters,evalExport,materialAdmin,materialUpload,materialOpen,materialRemove,studentMaterials,open,close,login,logout,home,track,listAdmin,toggle,remove,edit,changeType,addQuestion,deleteQuestion,addOption,removeOption,save,studentList,startQuiz,submitQuiz,review,grade,saveGrade,dashboard,exportCsv,applyGradeFilters,resetGradeFilters};window.ATCAdmin=api;
 /* All historical hardcoded training content has been removed. Dynamic content comes only from Firestore. */
 window.showSAQuizzesRoot=function(){studentList();};
 window.showContent=function(){studentMaterials();};

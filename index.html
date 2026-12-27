@@ -143,6 +143,8 @@ html[lang=en] .atc-public-info [lang=ar],html:not([lang=en]) .atc-public-info [l
 .atc-score-review-item[data-status="incorrect"] .atc-score-review-status{background:#ffe6e9;color:#a51f35}
 .atc-score-review-item[data-status="pending_manual"] .atc-score-review-status{background:#fff1d6;color:#855000}
 .atc-score-review-points{font-size:12px;font-weight:700;color:#475569}
+.atc-solution{margin-top:10px;padding:9px 12px;background:#ecfdf5;border-radius:8px;border-inline-start:3px solid #15803d}
+.atc-solution b,.atc-solution .atc-score-review-answer{color:#166534;font-size:13px}
 .atc-score-review-answer{font-size:13px;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
 .atc-score-review-answer-label{font-size:12px;color:#64748b;margin-bottom:4px}
 .atc-score-review-answer+ .atc-score-review-answer{margin-top:4px}
@@ -1761,6 +1763,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close2025Das
 @media(max-width:740px){.atc-identity-screen .atc-learner-fields{grid-template-columns:1fr}.atc-identity-screen button[type=submit]{max-width:none}.atc-identity-screen input{min-height:48px;font-size:16px}.atc-entry-blocked{padding:15px}.atc-identity-summary{font-size:14px}}
 
 /* Individual filters placed directly over each results column. */
+.atc-comparison-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end;margin:18px 0}
+.atc-comparison-filters label{font-size:12px;font-weight:600}
+.atc-panel .atc-comparison-filters .atc-column-input{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #aabbd1;border-radius:8px;background:white;color:#19334f;height:40px}
+.atc-compare td,.atc-compare th{min-width:108px;vertical-align:middle}
+.atc-compare th:nth-child(n+5),.atc-compare td.atc-attempt-cell{text-align:center!important;min-width:149px;white-space:nowrap;border-inline-start:1px solid #dde5ed}
+.atc-attempt-cell div{font-size:16px;font-weight:bold;color:#173958}
+.atc-attempt-cell small{color:#146a59;font-size:12px}
+.atc-attempt-cell span{color:#506078;font-size:12px}
+.atc-compare tr:hover td{background:#f4f8fb}
 .atc-results-table thead .atc-column-filter-row th{
   background:#f5f8fd!important;padding:8px 7px 11px!important;
   vertical-align:middle;min-width:116px;
@@ -1921,8 +1932,9 @@ const atcLocalePairs = [
  ['إنشاء اختبار','Create quiz'],['عنوان الاختبار','Quiz title'],['تعليمات الاختبار','Quiz instructions'],['كلمة مرور المتدربين للاختبار','Quiz access password'],
  ['أي كلمة أو رقم من حرف واحد على الأقل','Any word or code (1 character minimum)'],['اتركها فارغة للإبقاء على الحالية','Leave blank to keep the existing password'],
  ['يمكن للمدرب تغيير كلمة مرور الاختبار، ولا يتأثر بها تصحيح الإجابات المحفوظة.','Changing the quiz password does not affect previously saved answers or grades.'],
+ ['رقم المحاولة','Attempt number'],['كل المحاولات','All attempts'],
  ['إظهار الدرجة للمتدرب بعد الإرسال','Show score to trainee after submission'],
- ['عند التفعيل تظهر الدرجة الموضوعية بعد الإرسال. الأسئلة المقالية تحتاج إلى تصحيح المدرب.','When enabled, the objective score appears after submission. Essays require trainer grading.'],
+ ['عند التفعيل يرى المتدرب درجته والإجابات الصحيحة بعد الإرسال. الأسئلة المقالية تحتاج إلى تصحيح المدرب.','When enabled, trainees see their score and correct answers after submission. Essays require trainer grading.'],
  ['إضافة سؤال','Add question'],['حذف السؤال','Delete question'],['نص السؤال','Question text'],['نوع السؤال','Question type'],
  ['اختيار من متعدد','Multiple choice'],['اختيار إجابة واحدة','Single correct answer'],['اختيار عدة إجابات صحيحة','Multiple correct answers'],['صح أو خطأ','True / False'],['مقالي','Essay'],['صح','True'],['خطأ','False'],
  ['الإجابة الصحيحة','Correct answer'],['إجابة صحيحة','Correct'],['اختر كل الإجابات الصحيحة (يمكن اختيار أكثر من إجابة).','Select all correct answers (you may select more than one).'],['اختر كل الإجابات الصحيحة (يمكن اختيار أكثر من إجابة). يُحتسب السؤال صحيحًا فقط إذا حددت جميع الإجابات الصحيحة دون إضافات.','Select all correct answers. Full credit requires all correct options and no extra choices.'],['يُحتسب السؤال صحيحًا فقط إذا حددت جميع الإجابات الصحيحة دون إضافات.','Full credit requires selecting all and only the correct answers.'],['اختر الإجابات الصحيحة','Select correct answers'],['اختر إجابة واحدة','Select one answer'],['اختر كل الإجابات الصحيحة','Select all correct answers'],['الخيارات · اختر الإجابتين الصحيحتين أو أكثر','Options · select at least two correct answers'],['إجابة السؤال إجبارية','Required question'],['الخيارات · اختر الإجابة الصحيحة','Options · select the correct answer'],
@@ -2192,7 +2204,7 @@ async function edit(id){
       <label>عنوان الاختبار<input id="atc-quiz-title" maxlength="130" value="${escape(q?.title||'')}"></label>
       <label>تعليمات الاختبار<textarea id="atc-quiz-intro" rows="2">${escape(q?.intro||'')}</textarea></label>
       <label>كلمة مرور المتدربين للاختبار<input id="atc-quiz-access" type="password" minlength="1" maxlength="100" autocomplete="new-password" placeholder="${editing?'اتركها فارغة للإبقاء على الحالية':'أي كلمة أو رقم من حرف واحد على الأقل'}" ${editing?'':'required'}></label>
-      <label class="atc-score-toggle"><span class="atc-score-toggle-copy"><strong>إظهار الدرجة للمتدرب بعد الإرسال</strong><small>عند التفعيل تظهر الدرجة الموضوعية بعد الإرسال. الأسئلة المقالية تحتاج إلى تصحيح المدرب.</small></span><input class="atc-score-switch" id="atc-quiz-show-score" type="checkbox" role="switch" aria-label="إظهار الدرجة للمتدرب بعد الإرسال" ${q?.showScoreOnSubmit===true?'checked':''}></label>
+      <label class="atc-score-toggle"><span class="atc-score-toggle-copy"><strong>إظهار الدرجة للمتدرب بعد الإرسال</strong><small>عند التفعيل يرى المتدرب درجته والإجابات الصحيحة بعد الإرسال. الأسئلة المقالية تحتاج إلى تصحيح المدرب.</small></span><input class="atc-score-switch" id="atc-quiz-show-score" type="checkbox" role="switch" aria-label="إظهار الدرجة للمتدرب بعد الإرسال" ${q?.showScoreOnSubmit===true?'checked':''}></label>
       <p class="atc-password-help">يمكن للمدرب تغيير كلمة مرور الاختبار، ولا يتأثر بها تصحيح الإجابات المحفوظة.</p>
       ${lockedMsg}<p class="atc-note">${formEditHelp()}</p>
       <div id="atc-questions-editor"></div>
@@ -2466,7 +2478,7 @@ function identityForm(form){
     <section class="atc-test-card atc-identity-screen">
       <div class="atc-progress-step">الخطوة ١ من ٢ · بيانات المتدرب</div>
       <h3>قبل البدء، أدخل بياناتك</h3>
-      <p class="atc-note">أدخل بياناتك ثم اضغط «التالي». نتحقق أولًا من الرقم الوظيفي، ولا نعرض الأسئلة لمن سبق أن أرسل هذا ${form.kind==='quiz'?'الاختبار':'التقييم'} في دورة النشر الحالية. بعد إعادة النشر من المدرب يمكنك المشاركة مجددًا.</p>
+      <p class="atc-note">أدخل بياناتك ثم اضغط «التالي». نتحقق أولًا من الرقم الوظيفي، ولا نعرض الأسئلة لمن سبق أن أرسل هذا ${form.kind==='quiz'?'الاختبار':'التقييم'} في دورة النشر الحالية.</p>
       <form id="atc-identity-form" autocomplete="on">
         <div class="atc-learner-fields">
           <label>اسم الموظف<input id="atc-entry-name" name="name" maxlength="100" minlength="2" required autocomplete="name" placeholder="الاسم الكامل"></label>
@@ -2487,7 +2499,7 @@ async function continueIdentity(form){
     const info=identityValid(form,employeeId($('atc-entry-code').value),$('atc-entry-name').value.trim(),$('atc-entry-job').value.trim());
     await verifyPublished(info);
     if(await isAlreadySubmitted(info)){
-      showStudentPanel('تم تسجيل مشاركتك سابقًا',`<div class="atc-test-card atc-entry-blocked"><h3>🚫 لا يمكنك الدخول مرة ثانية</h3><p>الرقم الوظيفي <strong>${escape(info.code)}</strong> قد أرسل هذا ${form.kind==='quiz'?'الاختبار':'التقييم'} في دورة النشر الحالية.</p><p>يمكنك المشاركة من جديد فقط بعد أن يلغي المدرب نشر النموذج ويعيد نشره.</p><button type="button" class="back-btn" onclick="${form.kind==='quiz'?'ATCAdmin.studentList()':'ATCAdmin.evalStudentList()'}">العودة إلى القائمة</button></div>`);
+      showStudentPanel('تم تسجيل مشاركتك سابقًا',`<div class="atc-test-card atc-entry-blocked"><h3>🚫 لا يمكنك الدخول مرة ثانية</h3><p>الرقم الوظيفي <strong>${escape(info.code)}</strong> قد أرسل هذا ${form.kind==='quiz'?'الاختبار':'التقييم'} في دورة النشر الحالية.</p><button type="button" class="back-btn" onclick="${form.kind==='quiz'?'ATCAdmin.studentList()':'ATCAdmin.evalStudentList()'}">العودة إلى القائمة</button></div>`);
       return;
     }
     learnerIdentity=info;
@@ -2656,7 +2668,7 @@ async function submitQuiz(){
     });
     const missing=selectedQuizDoc.questions.findIndex((q,i)=>q.required&&(answers[i]===null||answers[i]===''||(q.type==='multi'&&multiAnswerChoices(answers[i]).length===0)));
     if(missing>=0)throw Error('السؤال '+(missing+1)+' إجباري.');
-    if(!confirm('تأكيد إرسال الاختبار؟ لن يمكنك إرساله مرة ثانية بنفس الرقم الوظيفي إلا بعد أن يعيد المدرب نشر الاختبار.'))return;
+    if(!confirm('تأكيد إرسال الاختبار؟'))return;
     if(btn){btn.disabled=true;btn.textContent='جارٍ إرسال الاختبار...';}
     const attemptId=learnerIdentity.docId;
     const currentForm=await saveResponseAtomic('quiz',selectedQuizDoc,learnerIdentity,answers);
@@ -2677,10 +2689,12 @@ function submittedQuizDetails(details){
   const format=n=>Number(n.toFixed(2)).toString();
   return `<details class="atc-score-details"><summary><span class="atc-details-open">${ui('إظهار التفاصيل','Show details')} ▾</span><span class="atc-details-close">${ui('إخفاء التفاصيل','Hide details')} ▴</span></summary><div class="atc-score-review-list">${details.map((item,index)=>{
     const status=Object.prototype.hasOwnProperty.call(labels,item.status)?item.status:'unanswered';
+    const solution=status!=='pending_manual'&&Array.isArray(item.solution)?item.solution:[];
+    const solutionHtml=solution.length?`<div class="atc-solution"><b>${solution.length>1?ui('الإجابات الصحيحة','Correct answers'):ui('الإجابة الصحيحة','Correct answer')}</b>${solution.map(a=>`<div class="atc-score-review-answer" dir="auto">${escape(a)}</div>`).join('')}</div>`:'';
     const responses=Array.isArray(item.answer)?item.answer:[];
     const points=Number.isFinite(item.points)?format(item.points):'—';
     const earned=Number.isFinite(item.earned)?format(item.earned):'—';
-    return `<article class="atc-score-review-item" data-status="${status}"><div class="atc-score-review-head"><span class="atc-score-review-status">${labels[status]}</span><span class="atc-score-review-points" dir="ltr">${earned} / ${points}</span></div><h4>${index+1}. ${escape(item.prompt||'')}</h4><div class="atc-score-review-answer-label">${ui('إجابتك','Your answer')}</div>${responses.length?responses.map(answer=>`<div class="atc-score-review-answer">${escape(answer)}</div>`).join(''):`<div class="atc-score-review-answer">${ui('لم تتم الإجابة','Unanswered')}</div>`}</article>`;
+    return `<article class="atc-score-review-item" data-status="${status}"><div class="atc-score-review-head"><span class="atc-score-review-status">${labels[status]}</span><span class="atc-score-review-points" dir="ltr">${earned} / ${points}</span></div><h4>${index+1}. ${escape(item.prompt||'')}</h4><div class="atc-score-review-answer-label">${ui('إجابتك','Your answer')}</div>${responses.length?responses.map(answer=>`<div class="atc-score-review-answer">${escape(answer)}</div>`).join(''):`<div class="atc-score-review-answer">${ui('لم تتم الإجابة','Unanswered')}</div>`}${solutionHtml}</article>`;
   }).join('')}</div></details>`;
 }
 async function showSubmittedQuizScore(attemptId){
@@ -2712,7 +2726,24 @@ async function showSubmittedQuizScore(attemptId){
     container.querySelector('button').addEventListener('click',()=>showSubmittedQuizScore(attemptId));
   }
 }
-async function loadAttempts(){let snap=await db.collection('submissions').where('track','==',adminTrack).get();return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));}
+async function loadAttempts(){
+  const snap=await db.collection('submissions').where('track','==',adminTrack).get();
+  return numberQuizAttempts(snap.docs.map(d=>({...d.data(),id:d.id})));
+}
+function numberQuizAttempts(rows){
+  const counts=new Map();
+  rows.sort((a,b)=>(a.submittedAt?.seconds||0)-(b.submittedAt?.seconds||0)||
+    (a.submittedAt?.nanoseconds||0)-(b.submittedAt?.nanoseconds||0)||a.id.localeCompare(b.id));
+  for(const row of rows){
+    const code=String(row.employeeCode??'').trim().toUpperCase();
+    row.attemptNumber=null;
+    if(!code||!row.quizId)continue;
+    const key=JSON.stringify([row.track,row.quizId,code]);
+    row.attemptNumber=(counts.get(key)||0)+1;
+    counts.set(key,row.attemptNumber);
+  }
+  return rows.reverse();
+}
 /* The admin is the trusted grading actor on Spark: answer keys are never available
    to anonymous users. Mark each submission with a grading revision. Replaying is
    idempotent: a connection loss can be repaired by opening the results again. */
@@ -2850,7 +2881,7 @@ async function deleteResult(kind,encodedId){
   const item=rows.find(r=>r.id===id);
   if(!item || item.track!==adminTrack){alert('هذه النتيجة لم تعد متاحة في القسم الحالي. حدّث الصفحة.');return;}
   const displayName=item.studentName||'هذا الموظف';
-  const label=kind==='quiz'?(item.quizTitle||'الاختبار'):(evalDefMap.get(item.evaluationId)?.title||'تقييم الدورة');
+  const label=kind==='quiz'?(item.quizTitle||'الاختبار')+' · '+attemptTitle(item.attemptNumber):(evalDefMap.get(item.evaluationId)?.title||'تقييم الدورة');
   const question=`هل أنت متأكد من حذف نتيجة ${displayName} في «${label}» نهائيًا؟ لا يمكن التراجع عن الحذف، ولا يسمح للموظف بمحاولة جديدة إلا بعد إلغاء النشر وإعادة النشر.`;
   if(!await confirmResultDeletion(question))return;
   resultDeletionInProgress=true;
@@ -2859,7 +2890,14 @@ async function deleteResult(kind,encodedId){
     if(kind==='quiz')await strategyPreserveBeforeResultDelete(item);
     await db.collection(collection).doc(id).delete();
     if(kind==='quiz'){
-      attempts=attempts.filter(r=>r.id!==id);applyGradeFilters();
+      attempts=numberQuizAttempts(attempts.filter(r=>r.id!==id));
+      const filter=$('atc-grade-col-attempt');
+      if(filter){
+        const previous=filter.value;
+        filter.innerHTML=resultColumnOptions(attempts.map(a=>a.attemptNumber??'—'),'كل المحاولات');
+        filter.value=previous;
+      }
+      applyGradeFilters();
     }else{
       evalResponses=evalResponses.filter(r=>r.id!==id);evalApplyFilters();
     }
@@ -2878,12 +2916,33 @@ function quizResultGrade(s){return s.status==='graded'?`${Number(s.totalScore||0
 function quizResultPercent(s){return s.status==='graded'&&Number(s.maxScore)>0?((Number(s.totalScore||0)/Number(s.maxScore))*100).toFixed(1)+'%':'—';}
 function evaluationResultGrade(r){const x=evalScore(evalDefMap.get(r.evaluationId),r.answers);return x.max?`${x.score} / ${x.max}`:'—';}
 function evaluationResultPercent(r){return asPercent(evalScore(evalDefMap.get(r.evaluationId),r.answers).percentage);}
-function attemptRow(s){
-  const finished=s.status==='graded';
-  const grade=quizResultGrade(s);
-  const percent=quizResultPercent(s);
+function attemptTitle(n){
+  const words=['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة'];
+  return n?ui('المحاولة '+(words[n]||n),'Attempt '+n):ui('محاولة غير مرقمة','Unnumbered');
+}
+function compareAttempts(rows){
+  const groups=new Map(),numbers=new Set();
+  for(const s of rows){
+    const code=String(s.employeeCode??'').trim().toUpperCase();
+    const key=code&&s.quizId?JSON.stringify([s.track,s.quizId,code]):'legacy:'+s.id;
+    if(!groups.has(key))groups.set(key,{latest:s,byNumber:new Map()});
+    groups.get(key).byNumber.set(s.attemptNumber,s);
+    numbers.add(s.attemptNumber);
+  }
+  const columns=Array.from(numbers).sort((a,b)=>(a??Infinity)-(b??Infinity));
+  const titles=[ui('اسم الموظف','Employee name'),ui('الرقم الوظيفي','Employee ID'),ui('المسمى الوظيفي','Job title'),ui('الاختبار','Quiz'),...columns.map(attemptTitle)];
+  $('atc-compare-head').innerHTML=titles.map(t=>`<th scope="col">${escape(t)}</th>`).join('');
+  $('atc-grade-results-body').innerHTML=Array.from(groups.values(),({latest:s,byNumber})=>{
+    const identity=[s.studentName,s.employeeCode,s.jobTitle,s.quizTitle].map(v=>`<td>${escape(v||'—')}</td>`).join('');
+    return `<tr>${identity}${columns.map(n=>attemptCell(byNumber.get(n))).join('')}</tr>`;
+  }).join('')||`<tr><td colspan="${titles.length}" class="atc-empty-grade">${ui('لا توجد نتائج مطابقة للفلاتر المختارة.','No matching results.')}</td></tr>`;
+}
+function attemptCell(s){
+  if(!s)return '<td class="atc-attempt-cell">—</td>';
   const date=attemptDate(s)?.toLocaleDateString('ar-SA')||'—';
-  return `<tr><td>${escape(s.studentName||'—')}</td><td>${escape(s.employeeCode||'—')}</td><td>${escape(s.jobTitle||'—')}</td><td>${escape(s.quizTitle||'—')}</td><td><bdi dir="ltr">${escape(grade)}</bdi></td><td><bdi dir="ltr">${escape(percent)}</bdi></td><td>${escape(date)}</td><td><button type="button" class="atc-trash-btn" aria-label="حذف نتيجة ${escape(s.studentName||'الموظف')}" title="حذف النتيجة" onclick="ATCAdmin.deleteResult('quiz','${encodeURIComponent(s.id)}')">🗑️</button></td></tr>`;
+  const label=ui('حذف نتيجة','Delete result')+' '+attemptTitle(s.attemptNumber)+' · '+(s.studentName||s.employeeCode);
+  const score=s.status==='graded'?`<bdi dir="ltr">${escape(quizResultGrade(s))}</bdi> <small dir="ltr">${escape(quizResultPercent(s))}</small>`:ui('بانتظار التصحيح','Pending grading');
+  return `<td class="atc-attempt-cell"><div>${score}</div><span>${escape(date)}</span> <button type="button" class="atc-trash-btn" aria-label="${escape(label)}" title="${escape(label)}" onclick="ATCAdmin.deleteResult('quiz','${encodeURIComponent(s.id).replace(/'/g,'%27')}')">🗑️</button></td>`;
 }
 function applyGradeFilters(){
   const quiz=$('atc-grade-filter-quiz')?.value||'';
@@ -2893,6 +2952,7 @@ function applyGradeFilters(){
   const colEmployee=$('atc-grade-col-employee')?.value||'';
   const colJob=$('atc-grade-col-job')?.value||'';
   const colQuiz=$('atc-grade-col-quiz')?.value||'';
+  const attemptFilter=$('atc-grade-col-attempt')?.value||'';
   const colGrade=$('atc-grade-col-score')?.value||'';
   const colPercent=$('atc-grade-col-percent')?.value||'';
   const colDate=$('atc-grade-col-date')?.value||'';
@@ -2903,6 +2963,7 @@ function applyGradeFilters(){
     if(colEmployee&&!resultTextMatch(s.employeeCode,colEmployee))return false;
     if(colJob&&!resultTextMatch(s.jobTitle,colJob))return false;
     if(colQuiz&&String(s.quizTitle||'—')!==colQuiz)return false;
+    if(attemptFilter&&String(s.attemptNumber??"—")!==attemptFilter)return false;
     if(colGrade&&quizResultGrade(s)!==colGrade)return false;
     if(colPercent&&quizResultPercent(s)!==colPercent)return false;
     const day=dateKey(attemptDate(s));
@@ -2925,8 +2986,7 @@ function applyGradeFilters(){
   const bar=$('atc-grade-average-bar');if(bar)bar.style.width=Math.max(0,Math.min(100,avg))+'%';
   const resultCount=$('atc-grade-result-count');
   if(resultCount)resultCount.textContent=`عرض ${filteredAttempts.length} من أصل ${attempts.length} محاولة`;
-  const tbody=$('atc-grade-results-body');
-  if(tbody)tbody.innerHTML=filteredAttempts.length?filteredAttempts.map(attemptRow).join(''):'<tr><td colspan="8" class="atc-empty-grade">لا توجد نتائج مطابقة للفلاتر المختارة.</td></tr>';
+  if($('atc-grade-results-body'))compareAttempts(filteredAttempts);
   const feedback=$('atc-grade-filter-message');
   if(feedback){
     const message=invalidDates?'تاريخ البداية يجب أن يكون قبل تاريخ النهاية أو مساويًا له.':
@@ -2939,7 +2999,7 @@ function applyGradeFilters(){
 function resetGradeFilters(){
   ['atc-grade-filter-quiz','atc-grade-filter-from','atc-grade-filter-to',
    'atc-grade-col-name','atc-grade-col-employee','atc-grade-col-job',
-   'atc-grade-col-quiz','atc-grade-col-score','atc-grade-col-percent','atc-grade-col-date']
+   'atc-grade-col-quiz','atc-grade-col-attempt','atc-grade-col-score','atc-grade-col-percent','atc-grade-col-date']
   .forEach(id=>{const el=$(id);if(el)el.value='';});
   applyGradeFilters();
 }
@@ -2986,18 +3046,8 @@ async function dashboard(){
         <div class="atc-admin-card"><h3 id="atc-grade-count-pending">0</h3><p>بانتظار التصحيح المقالي</p></div>
         <div class="atc-admin-card"><h3 id="atc-grade-count-average">0.0%</h3><p>متوسط نسبة درجات المكتملة</p><div class="atc-chartbar"><span id="atc-grade-average-bar" style="width:0%"></span></div></div>
       </div>
-      <div class="atc-table-scroll" role="region" tabindex="0" aria-label="جدول درجات الاختبارات قابل للتمرير أفقيًا"><table class="atc-review-table atc-results-table"><thead>
-      <tr><th>اسم الموظف</th><th>الرقم الوظيفي</th><th>المسمى الوظيفي</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr>
-      <tr class="atc-column-filter-row">
-        <th><input class="atc-column-input" id="atc-grade-col-name" type="search" aria-label="تصفية اسم الموظف" placeholder="بحث بالاسم" oninput="ATCAdmin.applyGradeFilters()"></th>
-        <th><input class="atc-column-input" id="atc-grade-col-employee" type="search" aria-label="تصفية الرقم الوظيفي" placeholder="رقم الموظف" oninput="ATCAdmin.applyGradeFilters()"></th>
-        <th><input class="atc-column-input" id="atc-grade-col-job" type="search" aria-label="تصفية المسمى الوظيفي" placeholder="المسمى الوظيفي" oninput="ATCAdmin.applyGradeFilters()"></th>
-        <th><select class="atc-column-input" id="atc-grade-col-quiz" aria-label="تصفية اسم الاختبار" onchange="ATCAdmin.applyGradeFilters()">${quizColumnOptions}</select></th>
-        <th><select class="atc-column-input" id="atc-grade-col-score" dir="ltr" aria-label="تصفية الدرجة" onchange="ATCAdmin.applyGradeFilters()">${gradeColumnOptions}</select></th>
-        <th><select class="atc-column-input" id="atc-grade-col-percent" dir="ltr" aria-label="تصفية النسبة" onchange="ATCAdmin.applyGradeFilters()">${percentColumnOptions}</select></th>
-        <th><input class="atc-column-input" id="atc-grade-col-date" type="date" aria-label="تصفية تاريخ محدد" onchange="ATCAdmin.applyGradeFilters()"></th>
-        <th><button class="atc-secondary atc-column-reset" type="button" onclick="ATCAdmin.resetGradeFilters()" aria-label="مسح كل الفلاتر">مسح ↺</button></th>
-      </tr></thead><tbody id="atc-grade-results-body"></tbody></table></div>`);
+      <div class="atc-comparison-filters"><label>اسم الموظف<input class="atc-column-input" id="atc-grade-col-name" type="search" aria-label="تصفية اسم الموظف" placeholder="بحث بالاسم" oninput="ATCAdmin.applyGradeFilters()"></label><label>الرقم الوظيفي<input class="atc-column-input" id="atc-grade-col-employee" type="search" aria-label="تصفية الرقم الوظيفي" placeholder="رقم الموظف" oninput="ATCAdmin.applyGradeFilters()"></label><label>المسمى الوظيفي<input class="atc-column-input" id="atc-grade-col-job" type="search" aria-label="تصفية المسمى الوظيفي" placeholder="المسمى الوظيفي" oninput="ATCAdmin.applyGradeFilters()"></label><label>الاختبار<select class="atc-column-input" id="atc-grade-col-quiz" aria-label="تصفية اسم الاختبار" onchange="ATCAdmin.applyGradeFilters()">${quizColumnOptions}</select></label><label>رقم المحاولة<select class="atc-column-input" id="atc-grade-col-attempt" aria-label="تصفية رقم المحاولة" onchange="ATCAdmin.applyGradeFilters()">${resultColumnOptions(attempts.map(a=>a.attemptNumber??'—'),'كل المحاولات')}</select></label><label>الدرجة<select class="atc-column-input" id="atc-grade-col-score" dir="ltr" aria-label="تصفية الدرجة" onchange="ATCAdmin.applyGradeFilters()">${gradeColumnOptions}</select></label><label>النسبة<select class="atc-column-input" id="atc-grade-col-percent" dir="ltr" aria-label="تصفية النسبة" onchange="ATCAdmin.applyGradeFilters()">${percentColumnOptions}</select></label><label>التاريخ<input class="atc-column-input" id="atc-grade-col-date" type="date" aria-label="تصفية تاريخ محدد" onchange="ATCAdmin.applyGradeFilters()"></label><button class="atc-secondary atc-column-reset" type="button" onclick="ATCAdmin.resetGradeFilters()" aria-label="مسح كل الفلاتر">مسح ↺</button></div>
+      <div class="atc-table-scroll" role="region" tabindex="0" aria-label="مقارنة محاولات الاختبار"><table class="atc-review-table atc-compare"><thead><tr id="atc-compare-head"></tr></thead><tbody id="atc-grade-results-body"></tbody></table></div>`);
     applyGradeFilters();
   }catch(e){err(e);}
 }
@@ -3020,13 +3070,13 @@ async function exportCsv(){
       }
     }));
     const max=filteredAttempts.reduce((n,x)=>Math.max(n,qMap.get(x.quizId)?.questions?.length||x.answers?.length||0),0);
-    const header=['اسم الموظف','الرقم الوظيفي','المسمى الوظيفي','الدرجة','النسبة'];
+    const header=['اسم الموظف','الرقم الوظيفي','المسمى الوظيفي','الاختبار','رقم المحاولة','الدرجة','النسبة'];
     for(let i=0;i<max;i++)header.push(`السؤال ${i+1} - النص`,`السؤال ${i+1} - النوع`,`السؤال ${i+1} - إجابة الموظف`,`السؤال ${i+1} - الإجابة الصحيحة`,`السؤال ${i+1} - الدرجة المكتسبة`,`السؤال ${i+1} - من`);
     const records=filteredAttempts.map(s=>{
       const ready=s.status==='graded',quiz=qMap.get(s.quizId),keys=keyMap.get(s.quizId)?.answers||[];
       const grade=ready?`${Number(s.totalScore||0)} / ${Number(s.maxScore||0)}`:'بانتظار التصحيح';
       const pct=ready&&Number(s.maxScore)>0?asPercent(100*Number(s.totalScore||0)/Number(s.maxScore)): '—';
-      const row=[s.studentName||'—',s.employeeCode||'—',s.jobTitle||'—',grade,pct];
+      const row=[s.studentName||'—',s.employeeCode||'—',s.jobTitle||'—',s.quizTitle||'—',s.attemptNumber??'—',grade,pct];
       for(let i=0;i<max;i++){
         const q=quiz?.questions?.[i];
         if(!q){row.push('','','','','','');continue;}

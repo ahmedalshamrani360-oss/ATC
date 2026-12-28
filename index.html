@@ -47,9 +47,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f39d
 .side-title{font-size:15px;font-weight:800;margin:0 0 7px}.side-desc{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 19px}.side-label{font-size:11px;color:#8b96a5;font-weight:700;margin:17px 0 9px}
 .quick-link{width:100%;display:flex;align-items:center;gap:11px;background:transparent;border:0;border-radius:11px;padding:12px 10px;text-align:start;font-size:13px;color:#546174;font-weight:700;transition:.2s}.quick-link:hover,.quick-link.current{background:#fff1f2;color:#a8192a}.quick-link .ico{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f5f6f9;font-size:17px}.quick-link.current .ico{background:#ffe1e5}
 .help-card{margin-top:17px;border:1px solid #f1d8dc;background:#fff7f8;border-radius:15px;padding:15px}.help-card strong{color:#9e1b2c;font-size:12px}.help-card p{color:#7c6570;font-size:12px;line-height:1.9;margin:7px 0 0}
-.atc-public-info{max-width:680px;margin:18px auto 0;color:#475569;font:14px/1.8 Tahoma,Arial,sans-serif;padding:0 12px 14px}
-.atc-public-info a{display:inline-block;color:#982238;text-decoration:underline;text-underline-offset:3px;padding:6px}
-html[lang=en] .atc-public-info [lang=ar],html:not([lang=en]) .atc-public-info [lang=en]{display:none}
 .site-footer{text-align:center;font-size:12px;color:#8a95a3;padding:27px 0 5px}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.side-panel{display:none}.hero-art{opacity:.35;left:5%}.hero-content{max-width:85%}}
 @media(max-width:640px){.header-inner{padding:12px 17px;min-height:70px}.brand-mark{height:43px;width:43px;font-size:15px;border-radius:12px}.brand-name{font-size:14px}.brand-sub,.header-tag,.brand-logo{display:none}.lang-switch button{padding:7px 9px;min-width:56px;font-size:11px}.page-shell{padding:18px 13px 35px}.hero{min-height:220px;padding:27px 24px;border-radius:20px}.hero h1{font-size:28px}.hero p{font-size:13px}.hero-art{display:none}.hero-content{max-width:100%}.content-top{margin:26px 4px 14px}.content-heading{font-size:20px}.section-chip{display:none}.container{grid-template-columns:1fr;padding:17px;border-radius:18px;gap:11px;min-height:230px}.container h2{font-size:17px}.container>button{min-height:67px;padding:15px 16px 15px 35px;font-size:14px}.container>iframe{min-height:450px;height:68vh}}
@@ -372,10 +369,7 @@ body.atc-adas-open{overflow:hidden!important}
   <div class="content-top"><div><h2 class="content-heading" id="sectionTitle">البرامج التدريبية</h2></div></div>
   <div class="workspace"><section class="container" id="app" aria-live="polite"></section></div>
   <footer class="site-footer"><button type="button" class="atc-admin-entry" onclick="ATCAdmin.open()">🔐 <span>Admin · الإدارة</span></button>
-<div class="atc-public-info">
-<span lang="ar" dir="rtl">يوفر مركز التدريب ATC للموظفين مواد تدريبية واختبارات وتقييمات. يستخدم المدربون حساب المركز في Google Drive لرفع المقاطع وإدارة مشاركتها.</span>
-<span lang="en" dir="ltr">ATC Training Center provides staff training materials, quizzes and course evaluations. Trainers use the center’s Google Drive account to upload videos and manage sharing.</span>
-<nav aria-label="ATC"><a href="https://ahmedalshamrani360-oss.github.io/ATC/privacy.html"><span lang="ar">سياسة الخصوصية</span><span lang="en">Privacy policy</span></a> · <a href="https://ahmedalshamrani360-oss.github.io/ATC/terms.html"><span lang="ar">شروط الاستخدام</span><span lang="en">Terms of use</span></a></nav></div></footer>
+</footer>
 </main>
 <script>
 /* ATC clean launch: no historical course content or fixed access passwords. */

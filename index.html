@@ -1718,7 +1718,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close2025Das
 .atc-student-view{min-width:0;width:100%;grid-column:1/-1;text-align:right}
 .atc-student-view h2{margin:0 0 16px}
 .atc-learner-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-bottom:16px}
-.atc-learner-fields label:last-child{grid-column:1/-1}
+.atc-learner-fields label:last-child{grid-column:auto}
 .atc-test-card label:not(.atc-question-option){display:block;font-size:14px;font-weight:700;color:#263650;margin:8px 0}
 .atc-test-card input:not([type=radio]):not([type=checkbox]),.atc-test-card select,.atc-test-card textarea{display:block;width:100%;min-width:0;margin:7px 0 12px;padding:12px 13px;min-height:46px;font:inherit;font-size:16px;color:#1b2940;background:#fff;border-radius:10px;border:1px solid #b6c4d6;box-sizing:border-box}
 .atc-question-option{display:flex!important;align-items:center;gap:10px;min-height:49px;line-height:1.7}
@@ -1754,7 +1754,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close2025Das
 <style>
 .atc-progress-step{display:inline-flex;padding:7px 12px;margin-bottom:12px;background:#e7eefb;color:#294165;border-radius:999px;font-size:13px;font-weight:700}
 .atc-identity-screen{max-width:760px;margin-inline:auto}
-.atc-identity-screen .atc-learner-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.atc-identity-screen .atc-learner-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .atc-identity-screen .atc-learner-fields label{min-width:0}
 .atc-identity-screen button[type=submit]{max-width:350px;width:100%;min-height:50px;margin:14px auto 0}
 .atc-identity-error{color:#b8203b;font-weight:600;min-height:1.7em}
@@ -1767,7 +1767,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close2025Das
 .atc-comparison-filters label{font-size:12px;font-weight:600}
 .atc-panel .atc-comparison-filters .atc-column-input{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #aabbd1;border-radius:8px;background:white;color:#19334f;height:40px}
 .atc-compare td,.atc-compare th{min-width:108px;vertical-align:middle}
-.atc-compare th:nth-child(n+5),.atc-compare td.atc-attempt-cell{text-align:center!important;min-width:149px;white-space:nowrap;border-inline-start:1px solid #dde5ed}
+.atc-compare th:nth-child(n+6),.atc-compare td.atc-attempt-cell{text-align:center!important;min-width:149px;white-space:nowrap;border-inline-start:1px solid #dde5ed}
 .atc-attempt-cell div{font-size:16px;font-weight:bold;color:#173958}
 .atc-attempt-cell small{color:#146a59;font-size:12px}
 .atc-attempt-cell span{color:#506078;font-size:12px}
@@ -2447,11 +2447,12 @@ function formEditHelp(){return 'عند إلغاء النشر ثم إعادة ا�
 
 
 function attemptMarkerId(kind,docId){return kind+'_'+docId;}
-function identityValid(form,code,name,jobTitle){
+function identityValid(form,code,name,jobTitle,branch){
   if(!form?.publicationId)throw Error('هذا النموذج يحتاج إلى إعادة نشر من المدرب.');
   if(name.length<2||name.length>100)throw Error('اكتب اسم الموظف الكامل (من 2 إلى 100 حرف).');
   if(!jobTitle||jobTitle.length>100)throw Error('اكتب المسمى الوظيفي.');
-  return {name,code,jobTitle,kind:form.kind,formId:form.id,publicationId:form.publicationId,
+  if(!branch||branch.length>120)throw Error(ui('اكتب اسم الفرع.','Enter your branch.'));
+  return {name,code,jobTitle,branch,kind:form.kind,formId:form.id,publicationId:form.publicationId,
      docId:answerDocId(form.id,form.publicationId,code)};
 }
 function isSameEntry(form){
@@ -2484,6 +2485,7 @@ function identityForm(form){
           <label>اسم الموظف<input id="atc-entry-name" name="name" maxlength="100" minlength="2" required autocomplete="name" placeholder="الاسم الكامل"></label>
           <label>الرقم الوظيفي<input id="atc-entry-code" name="employeeCode" maxlength="40" required autocapitalize="characters" placeholder="مثال: 10542"></label>
           <label>المسمى الوظيفي<input id="atc-entry-job" name="jobTitle" maxlength="100" required placeholder="المسمى الوظيفي"></label>
+          <label>الفرع<input id="atc-entry-branch" name="branch" maxlength="120" required placeholder="الفرع"></label>
         </div>
         <button type="submit" class="atc-green" id="atc-identity-next">التالي ←</button>
         <p id="atc-identity-error" role="alert" class="atc-identity-error"></p>
@@ -2496,33 +2498,31 @@ async function continueIdentity(form){
   try{
     if(button){button.disabled=true;button.textContent='جارٍ التحقق من الرقم الوظيفي...';}
     await ensureStudent();
-    const info=identityValid(form,employeeId($('atc-entry-code').value),$('atc-entry-name').value.trim(),$('atc-entry-job').value.trim());
+    const info=identityValid(form,employeeId($('atc-entry-code').value),$('atc-entry-name').value.trim(),$('atc-entry-job').value.trim(),$('atc-entry-branch').value.trim());
     await verifyPublished(info);
     if(await isAlreadySubmitted(info)){
       showStudentPanel('تم تسجيل مشاركتك سابقًا',`<div class="atc-test-card atc-entry-blocked"><h3>🚫 لا يمكنك الدخول مرة ثانية</h3><p>الرقم الوظيفي <strong>${escape(info.code)}</strong> قد أرسل هذا ${form.kind==='quiz'?'الاختبار':'التقييم'} في دورة النشر الحالية.</p><button type="button" class="back-btn" onclick="${form.kind==='quiz'?'ATCAdmin.studentList()':'ATCAdmin.evalStudentList()'}">العودة إلى القائمة</button></div>`);
       return;
     }
     learnerIdentity=info;
-    if(form.kind==='quiz')showQuizPassword(form);
-    else displayEvaluation(form);
+    showQuizPassword(form);
   }catch(e){if($('atc-identity-error'))$('atc-identity-error').textContent=e?.message||String(e);else err(e);}
   finally{if(button?.isConnected){button.disabled=false;button.textContent='التالي ←';}}
 }
 async function saveResponseAtomic(kind,form,info,answers){
-  if(!isSameEntry(form))throw Error('بيانات الموظف غير مكتملة. أعد الدخول إلى النموذج.');
+  if(kind!=='quiz'||!info.branch||!isSameEntry(form))throw Error('بيانات الموظف غير مكتملة. أعد الدخول إلى النموذج.');
   const currentForm=await verifyPublished(info);
   if(await isAlreadySubmitted(info))throw Error('سبق تسجيل هذا الرقم الوظيفي في دورة النشر الحالية. لا يمكن إرسال الرد مرة أخرى.');
-  const collection=kind==='quiz'?'submissions':'evaluationResponses';
+  const collection='submissions';
   // Normalize quiz answers at the Firestore write boundary as well, so future
   // callers cannot accidentally reintroduce nested arrays in submissions.
   const storedAnswers=kind==='quiz'?answers.map((answer,i)=>form.questions?.[i]?.type==='multi'
     ?{selected:multiAnswerChoices(answer)}:answer):answers;
   if(storedAnswers.some(Array.isArray))throw Error('تعذر حفظ الاختبار: صيغة إحدى الإجابات غير مدعومة. أعد تحميل الصفحة.');
   const response={publicationId:info.publicationId,track:form.track,studentUid:auth.currentUser.uid,
-    studentName:info.name,employeeCode:info.code,jobTitle:info.jobTitle,answers:storedAnswers,
+    studentName:info.name,employeeCode:info.code,jobTitle:info.jobTitle,branch:info.branch,answers:storedAnswers,
     submittedAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(kind==='quiz')Object.assign(response,{quizId:form.id,quizTitle:form.title,status:'processing'});
-  else response.evaluationId=form.id;
+  Object.assign(response,{quizId:form.id,quizTitle:form.title,status:'processing'});
   const marker={kind,formId:form.id,publicationId:info.publicationId,employeeCode:info.code,
     completedAt:firebase.firestore.FieldValue.serverTimestamp()};
   const batch=db.batch();batch.set(db.collection(collection).doc(info.docId),response);
@@ -2544,8 +2544,7 @@ function autoSyncHistoricAttempts(){
     let added=0,unresolved=[];
     try{
       const kinds=[
-        {kind:'quiz',collection:'quizzes',answers:'submissions',key:'quizId'},
-        {kind:'evaluation',collection:'evaluations',answers:'evaluationResponses',key:'evaluationId'}
+        {kind:'quiz',collection:'quizzes',answers:'submissions',key:'quizId'}
       ];
       for(const spec of kinds){
         const current=await db.collection(spec.collection).where('published','==',true).get();
@@ -2654,7 +2653,7 @@ function showQuizPassword(q){
 }
 function displayQuiz(q){
   if(!isSameEntry(q))return identityForm(q);
-  showStudentPanel(q.title,`<section class="atc-test-card"><p>${escape(q.intro||'')}</p><div class="atc-identity-summary">✅ الاسم: <strong>${escape(learnerIdentity.name)}</strong> · الرقم الوظيفي: <strong>${escape(learnerIdentity.code)}</strong> · المسمى: <strong>${escape(learnerIdentity.jobTitle)}</strong></div><p class="atc-note">محاولة واحدة لكل رقم وظيفي في دورة النشر الحالية. لن يتغير اسم الموظف أثناء الاختبار.</p>${q.questions.map((x,i)=>`<div class="atc-test-card" id="atc-answer-${i}"><h3>${i+1}. ${escape(x.prompt)} ${x.required?'<span style="color:#ad2035">*</span>':''}</h3><small>${Number(x.points)||0} درجة</small>${x.type==='multi'?'<p class="atc-note">اختر كل الإجابات الصحيحة (يمكن اختيار أكثر من إجابة). يُحتسب السؤال صحيحًا فقط إذا حددت جميع الإجابات الصحيحة دون إضافات.</p>':''}${x.type==='essay'?`<textarea data-answer="essay" rows="4" placeholder="اكتب إجابتك هنا"></textarea>`:(x.options||[]).map((o,j)=>`<label class="atc-question-option"><input type="${x.type==='multi'?'checkbox':'radio'}" name="answer-${i}" value="${j}"> ${escape(o)}</label>`).join('')}</div>`).join('')}<button type="button" id="atc-submit-quiz" onclick="ATCAdmin.submitQuiz()">✅ إرسال الإجابات</button></section>`);
+  showStudentPanel(q.title,`<section class="atc-test-card"><p>${escape(q.intro||'')}</p><div class="atc-identity-summary">✅ الاسم: <strong>${escape(learnerIdentity.name)}</strong> · الرقم الوظيفي: <strong>${escape(learnerIdentity.code)}</strong> · المسمى: <strong>${escape(learnerIdentity.jobTitle)}</strong> · الفرع: <strong>${escape(learnerIdentity.branch)}</strong></div><p class="atc-note">محاولة واحدة لكل رقم وظيفي في دورة النشر الحالية. لن يتغير اسم الموظف أثناء الاختبار.</p>${q.questions.map((x,i)=>`<div class="atc-test-card" id="atc-answer-${i}"><h3>${i+1}. ${escape(x.prompt)} ${x.required?'<span style="color:#ad2035">*</span>':''}</h3><small>${Number(x.points)||0} درجة</small>${x.type==='multi'?'<p class="atc-note">اختر كل الإجابات الصحيحة (يمكن اختيار أكثر من إجابة). يُحتسب السؤال صحيحًا فقط إذا حددت جميع الإجابات الصحيحة دون إضافات.</p>':''}${x.type==='essay'?`<textarea data-answer="essay" rows="4" placeholder="اكتب إجابتك هنا"></textarea>`:(x.options||[]).map((o,j)=>`<label class="atc-question-option"><input type="${x.type==='multi'?'checkbox':'radio'}" name="answer-${i}" value="${j}"> ${escape(o)}</label>`).join('')}</div>`).join('')}<button type="button" id="atc-submit-quiz" onclick="ATCAdmin.submitQuiz()">✅ إرسال الإجابات</button></section>`);
 }
 async function submitQuiz(){
   const btn=$('atc-submit-quiz');
@@ -2882,7 +2881,7 @@ async function deleteResult(kind,encodedId){
   if(!item || item.track!==adminTrack){alert('هذه النتيجة لم تعد متاحة في القسم الحالي. حدّث الصفحة.');return;}
   const displayName=item.studentName||'هذا الموظف';
   const label=kind==='quiz'?(item.quizTitle||'الاختبار')+' · '+attemptTitle(item.attemptNumber):(evalDefMap.get(item.evaluationId)?.title||'تقييم الدورة');
-  const question=`هل أنت متأكد من حذف نتيجة ${displayName} في «${label}» نهائيًا؟ لا يمكن التراجع عن الحذف، ولا يسمح للموظف بمحاولة جديدة إلا بعد إلغاء النشر وإعادة النشر.`;
+  const question=kind==='evaluation'?ui('حذف هذا الرد نهائيًا؟ لن تتأثر بقية الردود.','Delete this response permanently? Other responses will be kept.'):`هل أنت متأكد من حذف نتيجة ${displayName} في «${label}» نهائيًا؟ لا يمكن التراجع عن الحذف، ولا يسمح للموظف بمحاولة جديدة إلا بعد إلغاء النشر وإعادة النشر.`;
   if(!await confirmResultDeletion(question))return;
   resultDeletionInProgress=true;
   try{
@@ -2930,10 +2929,10 @@ function compareAttempts(rows){
     numbers.add(s.attemptNumber);
   }
   const columns=Array.from(numbers).sort((a,b)=>(a??Infinity)-(b??Infinity));
-  const titles=[ui('اسم الموظف','Employee name'),ui('الرقم الوظيفي','Employee ID'),ui('المسمى الوظيفي','Job title'),ui('الاختبار','Quiz'),...columns.map(attemptTitle)];
+  const titles=[ui('اسم الموظف','Employee name'),ui('الرقم الوظيفي','Employee ID'),ui('المسمى الوظيفي','Job title'),ui('الفرع','Branch'),ui('الاختبار','Quiz'),...columns.map(attemptTitle)];
   $('atc-compare-head').innerHTML=titles.map(t=>`<th scope="col">${escape(t)}</th>`).join('');
   $('atc-grade-results-body').innerHTML=Array.from(groups.values(),({latest:s,byNumber})=>{
-    const identity=[s.studentName,s.employeeCode,s.jobTitle,s.quizTitle].map(v=>`<td>${escape(v||'—')}</td>`).join('');
+    const identity=[s.studentName,s.employeeCode,s.jobTitle,s.branch,s.quizTitle].map(v=>`<td>${escape(v||'—')}</td>`).join('');
     return `<tr>${identity}${columns.map(n=>attemptCell(byNumber.get(n))).join('')}</tr>`;
   }).join('')||`<tr><td colspan="${titles.length}" class="atc-empty-grade">${ui('لا توجد نتائج مطابقة للفلاتر المختارة.','No matching results.')}</td></tr>`;
 }
@@ -2950,6 +2949,7 @@ function applyGradeFilters(){
   const to=$('atc-grade-filter-to')?.value||'';
   const colName=$('atc-grade-col-name')?.value||'';
   const colEmployee=$('atc-grade-col-employee')?.value||'';
+  const colBranch=$('atc-grade-col-branch')?.value.trim()||'';
   const colJob=$('atc-grade-col-job')?.value||'';
   const colQuiz=$('atc-grade-col-quiz')?.value||'';
   const attemptFilter=$('atc-grade-col-attempt')?.value||'';
@@ -2961,6 +2961,7 @@ function applyGradeFilters(){
     if(quiz&&String(s.quizTitle||'')!==quiz)return false;
     if(colName&&!resultTextMatch(s.studentName,colName))return false;
     if(colEmployee&&!resultTextMatch(s.employeeCode,colEmployee))return false;
+    if(colBranch&&!resultTextMatch(s.branch,colBranch))return false;
     if(colJob&&!resultTextMatch(s.jobTitle,colJob))return false;
     if(colQuiz&&String(s.quizTitle||'—')!==colQuiz)return false;
     if(attemptFilter&&String(s.attemptNumber??"—")!==attemptFilter)return false;
@@ -2998,7 +2999,7 @@ function applyGradeFilters(){
 }
 function resetGradeFilters(){
   ['atc-grade-filter-quiz','atc-grade-filter-from','atc-grade-filter-to',
-   'atc-grade-col-name','atc-grade-col-employee','atc-grade-col-job',
+   'atc-grade-col-name','atc-grade-col-employee','atc-grade-col-job','atc-grade-col-branch',
    'atc-grade-col-quiz','atc-grade-col-attempt','atc-grade-col-score','atc-grade-col-percent','atc-grade-col-date']
   .forEach(id=>{const el=$(id);if(el)el.value='';});
   applyGradeFilters();
@@ -3046,7 +3047,7 @@ async function dashboard(){
         <div class="atc-admin-card"><h3 id="atc-grade-count-pending">0</h3><p>بانتظار التصحيح المقالي</p></div>
         <div class="atc-admin-card"><h3 id="atc-grade-count-average">0.0%</h3><p>متوسط نسبة درجات المكتملة</p><div class="atc-chartbar"><span id="atc-grade-average-bar" style="width:0%"></span></div></div>
       </div>
-      <div class="atc-comparison-filters"><label>اسم الموظف<input class="atc-column-input" id="atc-grade-col-name" type="search" aria-label="تصفية اسم الموظف" placeholder="بحث بالاسم" oninput="ATCAdmin.applyGradeFilters()"></label><label>الرقم الوظيفي<input class="atc-column-input" id="atc-grade-col-employee" type="search" aria-label="تصفية الرقم الوظيفي" placeholder="رقم الموظف" oninput="ATCAdmin.applyGradeFilters()"></label><label>المسمى الوظيفي<input class="atc-column-input" id="atc-grade-col-job" type="search" aria-label="تصفية المسمى الوظيفي" placeholder="المسمى الوظيفي" oninput="ATCAdmin.applyGradeFilters()"></label><label>الاختبار<select class="atc-column-input" id="atc-grade-col-quiz" aria-label="تصفية اسم الاختبار" onchange="ATCAdmin.applyGradeFilters()">${quizColumnOptions}</select></label><label>رقم المحاولة<select class="atc-column-input" id="atc-grade-col-attempt" aria-label="تصفية رقم المحاولة" onchange="ATCAdmin.applyGradeFilters()">${resultColumnOptions(attempts.map(a=>a.attemptNumber??'—'),'كل المحاولات')}</select></label><label>الدرجة<select class="atc-column-input" id="atc-grade-col-score" dir="ltr" aria-label="تصفية الدرجة" onchange="ATCAdmin.applyGradeFilters()">${gradeColumnOptions}</select></label><label>النسبة<select class="atc-column-input" id="atc-grade-col-percent" dir="ltr" aria-label="تصفية النسبة" onchange="ATCAdmin.applyGradeFilters()">${percentColumnOptions}</select></label><label>التاريخ<input class="atc-column-input" id="atc-grade-col-date" type="date" aria-label="تصفية تاريخ محدد" onchange="ATCAdmin.applyGradeFilters()"></label><button class="atc-secondary atc-column-reset" type="button" onclick="ATCAdmin.resetGradeFilters()" aria-label="مسح كل الفلاتر">مسح ↺</button></div>
+      <div class="atc-comparison-filters"><label>اسم الموظف<input class="atc-column-input" id="atc-grade-col-name" type="search" aria-label="تصفية اسم الموظف" placeholder="بحث بالاسم" oninput="ATCAdmin.applyGradeFilters()"></label><label>الرقم الوظيفي<input class="atc-column-input" id="atc-grade-col-employee" type="search" aria-label="تصفية الرقم الوظيفي" placeholder="رقم الموظف" oninput="ATCAdmin.applyGradeFilters()"></label><label>المسمى الوظيفي<input class="atc-column-input" id="atc-grade-col-job" type="search" aria-label="تصفية المسمى الوظيفي" placeholder="المسمى الوظيفي" oninput="ATCAdmin.applyGradeFilters()"></label><label>الفرع<input class="atc-column-input" id="atc-grade-col-branch" type="search" placeholder="الفرع" oninput="ATCAdmin.applyGradeFilters()"></label><label>الاختبار<select class="atc-column-input" id="atc-grade-col-quiz" aria-label="تصفية اسم الاختبار" onchange="ATCAdmin.applyGradeFilters()">${quizColumnOptions}</select></label><label>رقم المحاولة<select class="atc-column-input" id="atc-grade-col-attempt" aria-label="تصفية رقم المحاولة" onchange="ATCAdmin.applyGradeFilters()">${resultColumnOptions(attempts.map(a=>a.attemptNumber??'—'),'كل المحاولات')}</select></label><label>الدرجة<select class="atc-column-input" id="atc-grade-col-score" dir="ltr" aria-label="تصفية الدرجة" onchange="ATCAdmin.applyGradeFilters()">${gradeColumnOptions}</select></label><label>النسبة<select class="atc-column-input" id="atc-grade-col-percent" dir="ltr" aria-label="تصفية النسبة" onchange="ATCAdmin.applyGradeFilters()">${percentColumnOptions}</select></label><label>التاريخ<input class="atc-column-input" id="atc-grade-col-date" type="date" aria-label="تصفية تاريخ محدد" onchange="ATCAdmin.applyGradeFilters()"></label><button class="atc-secondary atc-column-reset" type="button" onclick="ATCAdmin.resetGradeFilters()" aria-label="مسح كل الفلاتر">مسح ↺</button></div>
       <div class="atc-table-scroll" role="region" tabindex="0" aria-label="مقارنة محاولات الاختبار"><table class="atc-review-table atc-compare"><thead><tr id="atc-compare-head"></tr></thead><tbody id="atc-grade-results-body"></tbody></table></div>`);
     applyGradeFilters();
   }catch(e){err(e);}
@@ -3070,13 +3071,13 @@ async function exportCsv(){
       }
     }));
     const max=filteredAttempts.reduce((n,x)=>Math.max(n,qMap.get(x.quizId)?.questions?.length||x.answers?.length||0),0);
-    const header=['اسم الموظف','الرقم الوظيفي','المسمى الوظيفي','الاختبار','رقم المحاولة','الدرجة','النسبة'];
+    const header=['اسم الموظف','الرقم الوظيفي','المسمى الوظيفي','الفرع','الاختبار','رقم المحاولة','الدرجة','النسبة'];
     for(let i=0;i<max;i++)header.push(`السؤال ${i+1} - النص`,`السؤال ${i+1} - النوع`,`السؤال ${i+1} - إجابة الموظف`,`السؤال ${i+1} - الإجابة الصحيحة`,`السؤال ${i+1} - الدرجة المكتسبة`,`السؤال ${i+1} - من`);
     const records=filteredAttempts.map(s=>{
       const ready=s.status==='graded',quiz=qMap.get(s.quizId),keys=keyMap.get(s.quizId)?.answers||[];
       const grade=ready?`${Number(s.totalScore||0)} / ${Number(s.maxScore||0)}`:'بانتظار التصحيح';
       const pct=ready&&Number(s.maxScore)>0?asPercent(100*Number(s.totalScore||0)/Number(s.maxScore)): '—';
-      const row=[s.studentName||'—',s.employeeCode||'—',s.jobTitle||'—',s.quizTitle||'—',s.attemptNumber??'—',grade,pct];
+      const row=[s.studentName||'—',s.employeeCode||'—',s.jobTitle||'—',s.branch||'—',s.quizTitle||'—',s.attemptNumber??'—',grade,pct];
       for(let i=0;i<max;i++){
         const q=quiz?.questions?.[i];
         if(!q){row.push('','','','','','');continue;}
@@ -3120,7 +3121,7 @@ async function evalEdit(id){
     evalEditing=id||null;
     const data=id?(await db.collection('evaluations').doc(id).get()).data():null;
     evalQuestions=(data?.questions||[blankEval()]).map(x=>({...x,options:[...(x.options||[])]}));
-    showPanel(id?'تعديل تقييم الدورة':'إنشاء تقييم الدورة',`<div class="atc-toolbar"><button class="atc-secondary" onclick="ATCAdmin.evalList()">↩ التقييمات</button></div><label>عنوان التقييم<input id="atc-ev-title" maxlength="150" value="${escape(data?.title||'تقييم الدورة')}"></label><label>وصف (اختياري)<textarea id="atc-ev-intro" rows="2">${escape(data?.intro||'')}</textarea></label><p class="atc-note">${formEditHelp()}</p><div id="atc-eval-questions"></div><button class="atc-secondary" onclick="ATCAdmin.evalAdd()">+ إضافة سؤال</button><button class="atc-green" onclick="ATCAdmin.evalSave()">حفظ التقييم</button>`);
+    showPanel(id?'تعديل تقييم الدورة':'إنشاء تقييم الدورة',`<div class="atc-toolbar"><button class="atc-secondary" onclick="ATCAdmin.evalList()">↩ التقييمات</button></div><label>عنوان التقييم<input id="atc-ev-title" maxlength="150" value="${escape(data?.title||'تقييم الدورة')}"></label><label>وصف (اختياري)<textarea id="atc-ev-intro" rows="2">${escape(data?.intro||'')}</textarea></label><p class="atc-note">${ui('يفتح التقييم دون بيانات الموظف ويمكن إرساله أكثر من مرة.','No employee details are requested. Repeat submissions are allowed.')}</p><div id="atc-eval-questions"></div><button class="atc-secondary" onclick="ATCAdmin.evalAdd()">+ إضافة سؤال</button><button class="atc-green" onclick="ATCAdmin.evalSave()">حفظ التقييم</button>`);
     evalRender();
   }catch(e){err(e);}
 }
@@ -3175,7 +3176,7 @@ async function evalStudentList(){
     await ensureStudent();const track=window.selectedQuiz||'serviceadvisor';
     const snap=await db.collection('evaluations').where('track','==',track).where('published','==',true).get();
     showStudentPanel('⭐ تقييم الدورة',snap.empty?notice('لا توجد تقييمات منشورة بعد.'):snap.docs.map(d=>{
-      const q=d.data();return `<article class="atc-test-card"><h3>${escape(q.title)}</h3><p>${escape(q.intro||'')}</p><p class="atc-test-meta">إرسال واحد لكل رقم وظيفي خلال دورة النشر</p><button type="button" onclick="ATCAdmin.evalStart('${d.id}')" ${!q.publicationId||q.attemptIndexReady!==true?'disabled':''}>${q.publicationId&&q.attemptIndexReady===true?'بدء التقييم ←':'التقييم قيد الفحص · راجع المدرب'}</button></article>`;
+      const q=d.data();return `<article class="atc-test-card"><h3>${escape(q.title)}</h3><p>${escape(q.intro||'')}</p><p class="atc-test-meta">${ui('بدون بيانات الموظف · يمكنك التقييم أكثر من مرة','No employee details · Repeat submissions allowed')}</p><button type="button" onclick="ATCAdmin.evalStart('${d.id}')" ${!q.publicationId?'disabled':''}>${q.publicationId?'بدء التقييم ←':'اطلب من المدرب إعادة نشر التقييم'}</button></article>`;
     }).join(''));
   }catch(e){err(e);}
 }
@@ -3183,27 +3184,45 @@ async function evalStart(id){
   try{
     await ensureStudent();const snap=await db.collection('evaluations').doc(id).get();
     if(!snap.exists||!snap.data().published)throw Error('التقييم غير متاح.');
-    evalCurrent={id,kind:'evaluation',...snap.data()};
-    if(!evalCurrent.publicationId||evalCurrent.attemptIndexReady!==true)throw Error('التقييم قيد فحص المشاركات السابقة تلقائيًا. اطلب من المدرب فتح لوحة Admin.');
-    identityForm(evalCurrent);
+    evalCurrent={...snap.data(),id,kind:'evaluation'};
+    if(!evalCurrent.publicationId)throw Error('اطلب من المدرب إعادة نشر التقييم.');
+    displayEvaluation(evalCurrent);
   }catch(e){err(e);}
 }
 function displayEvaluation(q){
-  if(!isSameEntry(q))return identityForm(q);
-  showStudentPanel(q.title,`<section class="atc-test-card"><div class="atc-identity-summary">✅ ${escape(learnerIdentity.name)} · رقم ${escape(learnerIdentity.code)} · ${escape(learnerIdentity.jobTitle)}</div><p>${escape(q.intro||'')}</p><p class="atc-note">تقييم واحد لكل رقم وظيفي خلال دورة النشر. مجموع التقييم يحسب من أسئلة 1 إلى 5 فقط.</p>${q.questions.map((item,i)=>`<div class="atc-test-card" id="atc-ev-ans-${i}"><h3>${i+1}. ${escape(item.prompt)} ${item.required?'<span style="color:#ad2035">*</span>':''}</h3>${item.type==='text'?'<textarea rows="3" placeholder="اكتب رأيك"></textarea>':item.type==='rating'?`<select><option value="">اختر التقييم</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n} / 5</option>`).join('')}</select>`:`<select><option value="">اختر إجابة</option>${(item.options||[]).map((o,j)=>`<option value="${j}">${escape(o)}</option>`).join('')}</select>`}</div>`).join('')}<button id="atc-submit-eval" type="button" onclick="ATCAdmin.evalSubmit()">إرسال التقييم</button></section>`);
+  showStudentPanel(q.title,`<section class="atc-test-card"><p>${escape(q.intro||'')}</p><p class="atc-note">${ui('لا يلزم إدخال بياناتك. تجنب كتابة معلومات شخصية في الإجابات. يمكنك التقييم أكثر من مرة.','No personal details required. Avoid personal information in your answers. You may submit again.')}</p>${q.questions.map((item,i)=>`<div class="atc-test-card" id="atc-ev-ans-${i}"><h3>${i+1}. ${escape(item.prompt)} ${item.required?'<span style="color:#ad2035">*</span>':''}</h3>${item.type==='text'?'<textarea rows="3" placeholder="اكتب رأيك"></textarea>':item.type==='rating'?`<select><option value="">اختر التقييم</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n} / 5</option>`).join('')}</select>`:`<select><option value="">اختر إجابة</option>${(item.options||[]).map((o,j)=>`<option value="${j}">${escape(o)}</option>`).join('')}</select>`}</div>`).join('')}<button id="atc-submit-eval" type="button" onclick="ATCAdmin.evalSubmit()">إرسال التقييم</button></section>`);
 }
 async function evalSubmit(){
-  const button=$('atc-submit-eval');
+  const button=$('atc-submit-eval'),form=evalCurrent;
+  if(!button||button.disabled||!form)return;
   try{
-    if(!evalCurrent||!isSameEntry(evalCurrent))throw Error('أدخل بياناتك من جديد.');
-    const answers=evalCurrent.questions.map((q,i)=>$('atc-ev-ans-'+i).querySelector('select,textarea').value);
-    if(evalCurrent.questions.some((q,i)=>q.required&&!String(answers[i]).trim()))throw Error('أكمل الأسئلة الإجبارية.');
-    if(!confirm('هل تريد إرسال التقييم نهائيًا؟ لا يمكن تكراره بنفس الرقم الوظيفي حتى يعيد المدرب النشر.'))return;
-    if(button){button.disabled=true;button.textContent='جارٍ الإرسال...';}
-    await saveResponseAtomic('evaluation',evalCurrent,learnerIdentity,answers);
-    learnerIdentity=null;
-    showStudentPanel('شكرًا لك ✅',notice('تم حفظ تقييمك بنجاح. يستطيع المدرب الاطلاع على ملخص التقييم.'));
-  }catch(e){console.error(e);alert(responseError(e));if(button?.isConnected){button.disabled=false;button.textContent='إرسال التقييم';}}
+    const answers=form.questions.map((q,i)=>$('atc-ev-ans-'+i).querySelector('select,textarea').value);
+    if(form.questions.some((q,i)=>q.required&&!answers[i].trim()))throw Error('أكمل الأسئلة الإجبارية.');
+    if(!confirm(ui('هل تريد إرسال التقييم؟','Submit this evaluation?')))return;
+    button.disabled=true;
+    button.textContent=ui('جارٍ الإرسال...','Submitting...');
+    await ensureStudent();
+    const snap=await db.collection('evaluations').doc(form.id).get();
+    const live=snap.data();
+    if(!snap.exists||!live.published||live.publicationId!==form.publicationId||live.track!==form.track||
+      live.questions?.length!==form.questions.length||form.questions.some((q,i)=>{
+        const current=live.questions[i];
+        return !current||q.type!==current.type||q.prompt!==current.prompt||q.required!==current.required||
+          JSON.stringify(q.options||[])!==JSON.stringify(current.options||[]);
+      }))
+      throw Error(ui('تغيّر التقييم أو توقف نشره. افتحه مجددًا من القائمة.','Evaluation changed or closed. Reopen it from the list.'));
+    await db.collection('evaluationResponses').add({
+      evaluationId:form.id,publicationId:form.publicationId,track:form.track,answers,
+      submittedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    if(!button.isConnected||evalCurrent!==form)return;
+    evalCurrent=null;
+    showStudentPanel(ui('شكرًا لك ✅','Thank you ✅'),notice(ui('تم حفظ تقييمك بنجاح.','Evaluation saved.'))+
+      `<div class="atc-toolbar"><button class="atc-green" type="button" onclick="ATCAdmin.evalStart('${encodeURIComponent(form.id).replace(/'/g,'%27')}')">${ui('تقييم مرة أخرى','Evaluate again')}</button><button class="atc-secondary" type="button" onclick="ATCAdmin.evalStudentList()">${ui('العودة إلى التقييمات','Back to evaluations')}</button></div>`);
+  }catch(e){
+    alert(e?.code==='permission-denied'?ui('تعذر إرسال التقييم. تحقق من نشره وقواعد Firebase.','Could not submit. Check publication and Firebase rules.'):e.message);
+    if(button.isConnected){button.disabled=false;button.textContent=ui('إرسال التقييم','Submit evaluation');}
+  }
 }
 async function evalDashboard(id){
   if(!admin)return login();
@@ -3218,7 +3237,7 @@ async function evalDashboard(id){
       .map(x=>[x.id.slice('evaluation_'.length),{id:x.id.slice('evaluation_'.length),...x.data().form}]));
     evaluations.docs.forEach(x=>evalDefMap.set(x.id,{id:x.id,...x.data()}));
     const snap=await db.collection('evaluationResponses').where('track','==',adminTrack).get();
-    evalResponses=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>!id||x.evaluationId===id);
+    evalResponses=snap.docs.map(x=>({...x.data(),id:x.id})).filter(x=>!id||x.evaluationId===id);
     filteredEvalResponses=evalResponses.slice();
     const defs=[...evalDefMap.values()].filter(x=>evalResponses.some(r=>r.evaluationId===x.id))
       .sort((a,b)=>String(a.title).localeCompare(String(b.title),'ar'));
@@ -3262,7 +3281,7 @@ function evalApplyFilters(){
   filteredEvalResponses=bad?[]:evalResponses.filter(r=>{
     const day=dateKey(attemptDate(r));
     if(id&&r.evaluationId!==id)return false;
-    if(colName&&!resultTextMatch(r.studentName,colName))return false;
+    if(colName&&!resultTextMatch(r.studentName||ui('بدون اسم','Unnamed'),colName))return false;
     if(colEmployee&&!resultTextMatch(r.employeeCode,colEmployee))return false;
     if(colJob&&!resultTextMatch(r.jobTitle,colJob))return false;
     if(colEval&&String(evalDefMap.get(r.evaluationId)?.title||'—')!==colEval)return false;
@@ -3280,7 +3299,7 @@ function evalApplyFilters(){
   const body=$('atc-eval-results-body');
   if(body)body.innerHTML=filteredEvalResponses.length?filteredEvalResponses.map(r=>{
     const def=evalDefMap.get(r.evaluationId);const x=evalScore(def,r.answers);
-    return `<tr><td>${escape(r.studentName||'—')}</td><td>${escape(r.employeeCode||'—')}</td><td>${escape(r.jobTitle||'—')}</td><td>${escape(def?.title||'—')}</td><td><bdi dir="ltr">${escape(x.max?`${x.score} / ${x.max}`:'—')}</bdi></td><td><bdi dir="ltr">${escape(asPercent(x.percentage))}</bdi></td><td>${escape(attemptDate(r)?.toLocaleDateString('ar-SA')||'—')}</td><td><button type="button" class="atc-trash-btn" aria-label="حذف تقييم ${escape(r.studentName||'الموظف')}" title="حذف النتيجة" onclick="ATCAdmin.deleteResult('evaluation','${encodeURIComponent(r.id)}')">🗑️</button></td></tr>`;
+    return `<tr><td>${escape(r.studentName||ui('بدون اسم','Unnamed'))}</td><td>${escape(r.employeeCode||'—')}</td><td>${escape(r.jobTitle||'—')}</td><td>${escape(def?.title||'—')}</td><td><bdi dir="ltr">${escape(x.max?`${x.score} / ${x.max}`:'—')}</bdi></td><td><bdi dir="ltr">${escape(asPercent(x.percentage))}</bdi></td><td>${escape(attemptDate(r)?.toLocaleDateString('ar-SA')||'—')}</td><td><button type="button" class="atc-trash-btn" aria-label="حذف تقييم ${escape(r.studentName||'الموظف')}" title="حذف النتيجة" onclick="ATCAdmin.deleteResult('evaluation','${encodeURIComponent(r.id)}')">🗑️</button></td></tr>`;
   }).join(''):'<tr><td colspan="8" class="atc-empty-grade">لا توجد ردود مطابقة.</td></tr>';
 }
 function evalResetFilters(){
@@ -3296,7 +3315,7 @@ function evalExport(){
   for(let i=0;i<max;i++)header.push(`السؤال ${i+1} - النص`,`السؤال ${i+1} - النوع`,`السؤال ${i+1} - إجابة الموظف`,`السؤال ${i+1} - نقاط التقييم`,`السؤال ${i+1} - من`);
   const rows=filteredEvalResponses.map(r=>{
     const def=evalDefMap.get(r.evaluationId),sc=evalScore(def,r.answers);
-    const row=[r.studentName||'—',r.employeeCode||'—',r.jobTitle||'—',def?.title||'—',sc.max?`${sc.score} / ${sc.max}`:'—',asPercent(sc.percentage),attemptDate(r)?.toLocaleString('ar-SA')||'—',r.publicationId||'قديم'];
+    const row=[r.studentName||'بدون اسم',r.employeeCode||'—',r.jobTitle||'—',def?.title||'—',sc.max?`${sc.score} / ${sc.max}`:'—',asPercent(sc.percentage),attemptDate(r)?.toLocaleString('ar-SA')||'—',r.publicationId||'قديم'];
     for(let i=0;i<max;i++){
       const q=def?.questions?.[i];if(!q){row.push('','','','','');continue;}
       const v=String(r.answers?.[i]??'').trim(),valid=q.type==='rating'&&/^[1-5]$/.test(v);

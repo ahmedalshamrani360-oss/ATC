@@ -4062,11 +4062,18 @@ function strategyEdit(){
   }
   if(!strategyState.draft)strategyState.draft=JSON.parse(JSON.stringify(strategyState.config));
   const levels=strategyState.draft.levels;
+  const available=Array.from({length:21},(_,n)=>n).filter(n=>!levels.some(l=>Number(l.number)===n));
   const quizChoices=strategyState.quizzes;
   showPanel('⚙️ تعديل Training Strategy',`${strategyHeader('strategyHome()')}
   ${notice(ui('يمكنك حذف أي مستوى تحدده، وليس فقط المستوى الأخير. إذا كان فيه موظفون حاليون، انقلهم أولًا لمستوى آخر. تبقى سجلات الدرجات السابقة محفوظة في ملفاتهم.', 'Choose any level to remove. If employees are currently assigned to it, move them first. Existing grades and training history remain archived.'))}
   <div class="st-edit-toolbar">
-    <button type="button" onclick="ATCAdmin.strategyLevelAdd()">＋ ${ui('مستوى جديد','New level')}</button>
+    <label class="st-level-remove-picker"><span>${ui('رقم المستوى الجديد','New level number')}</span>
+      <select id="st-new-level-number" ${available.length?'':'disabled'}>
+        <option value="">${available.length?ui('اختر رقم المستوى','Choose a level number'):ui('كل الأرقام مستخدمة','All numbers in use')}</option>
+        ${available.map(n=>`<option value="${n}">Level ${n}</option>`).join('')}
+      </select>
+    </label>
+    <button type="button" onclick="ATCAdmin.strategyLevelAdd()" ${available.length?'':'disabled'}>＋ ${ui('مستوى جديد','New level')}</button>
     <label class="st-level-remove-picker"><span>${ui('اختر المستوى للحذف','Select level to delete')}</span>
       <select id="st-delete-level-select" aria-label="${ui('اختر المستوى للحذف','Select level to delete')}">
         <option value="">${ui('— اختر المستوى —','— Select a level —')}</option>
@@ -4091,12 +4098,22 @@ function strategyCourseRemove(levelId,courseId){
   l.courses=l.courses.filter(c=>c.id!==courseId);strategyEdit();
 }
 function strategyLevelAdd(){
-  strategyDraftSync();const cfg=strategyState.draft,all=cfg?.levels||[];
-  // Do not reuse a deleted level ID: archived employee records refer to it permanently.
-  const known=[...all,...(cfg?.archivedLevels||[])];
-  const n=known.length?Math.max(...known.map(l=>Number(l.number)))+1:0;
-  if(n>20)return alert(ui('وصلت إلى الحد الأقصى الحالي للمستويات (Level 20).','The current maximum is Level 20.'));
-  all.push({id:'level'+n,number:n,courses:[]});strategyEdit();
+  const cfg=strategyState.draft,picker=$('st-new-level-number');
+  if(!cfg||!picker)return;
+  if(!/^(?:[0-9]|1[0-9]|20)$/.test(picker.value)){
+    picker.focus();
+    return alert(ui('اختر رقم المستوى أولًا.','Choose a level number first.'));
+  }
+  const n=Number(picker.value);
+  if(cfg.levels.some(l=>Number(l.number)===n))return alert(ui('هذا المستوى موجود بالفعل.','This level already exists.'));
+  strategyDraftSync();
+  // Archived progress refers to the original ID, even when a number is reused.
+  const used=new Set([...cfg.levels,...(cfg.archivedLevels||[])].map(l=>l.id));
+  let id='level'+n;
+  if(used.has(id))id+='_'+makePublicationId();
+  cfg.levels.push({id,number:n,courses:[]});
+  cfg.levels.sort(strategyOrder);
+  strategyEdit();
 }
 function strategyLevelRemove(){
   strategyDraftSync();
